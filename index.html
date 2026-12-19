@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#7a0c14">
+<meta name="description" content="Holiday Sale Event - digital catalog">
+<title>HOLIDAY SALE EVENT</title>
+<style>
+  :root {
+    --theme: #b3121f;
+    --accent: #14532d;
+    --gold: #e9b949;
+    --pw: 360px;           /* 페이지 폭 - JS가 갱신 */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(ellipse at top, #3b0a10 0%, #1a0306 55%, #0b0203 100%);
+    color: #222;
+    display: flex; flex-direction: column;
+    height: 100dvh;
+    user-select: none; -webkit-user-select: none;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: calc(env(safe-area-inset-top) + 8px) 14px 6px;
+    color: #fff; font-size: 13px; letter-spacing: .04em;
+  }
+  .topbar .store { font-weight: 700; text-transform: uppercase; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .topbar .ends { color: var(--gold); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* ---------- stage ---------- */
+  .stage { flex: 1 1 auto; position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  #bookWrap { position: relative; filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
+  #book { margin: 0 auto; }
+
+  /* ---------- page base ---------- */
+  .page {
+    background: #fffdf8;
+    overflow: hidden;
+    font-size: calc(var(--pw) * 0.042);
+  }
+  .page-inner { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  /* 책 안쪽(제본) 그림자 */
+  .page-inner::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 7%;
+    background: linear-gradient(to right, rgba(0,0,0,.16), rgba(0,0,0,0));
+    pointer-events: none;
+  }
+
+  /* ---------- cover ---------- */
+  .cover .page-inner {
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,.18) 0, rgba(255,255,255,0) 35%),
+      linear-gradient(160deg, var(--theme) 0%, #6d0a12 100%);
+    color: #fff; text-align: center; align-items: center; justify-content: center;
+    padding: 9% 8%;
+  }
+  .cover .frame {
+    position: absolute; inset: 4.5%; border: 2px solid rgba(233,185,73,.85);
+    border-radius: 3px; pointer-events: none;
+  }
+  .cover .frame::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(233,185,73,.45); }
+  .cover .snow { position: absolute; inset: 0; pointer-events: none; opacity: .5; }
+  .cover .store-name { font-size: 1.05em; letter-spacing: .22em; font-weight: 700; text-transform: uppercase; color: var(--gold); margin-bottom: 1.1em; position: relative; }
+  .cover h1 { font-family: Georgia, "Times New Roman", serif; font-size: 2.9em; line-height: .98; letter-spacing: .02em; font-weight: 800; text-shadow: 0 3px 0 rgba(0,0,0,.25); position: relative; }
+  .cover h1 span { display: block; }
+  .cover h1 .sale { font-size: 1.45em; color: #fff; }
+  .cover .subtitle { margin-top: .9em; font-size: 1.05em; opacity: .95; position: relative; }
+  .cover .ribbon {
+    margin-top: 1.4em; background: var(--gold); color: #3a0a0f; font-weight: 800;
+    padding: .55em 1.2em; border-radius: 999px; font-size: .95em; letter-spacing: .06em; position: relative;
+  }
+  .cover .countdown { margin-top: 1em; display: flex; gap: .45em; justify-content: center; position: relative; }
+  .cover .countdown div { background: rgba(0,0,0,.25); border-radius: 6px; padding: .35em .5em; min-width: 2.9em; }
+  .cover .countdown b { display: block; font-size: 1.35em; font-variant-numeric: tabular-nums; }
+  .cover .countdown small { font-size: .6em; letter-spacing: .1em; opacity: .85; }
+  .cover .count { margin-top: 1.2em; font-size: .85em; opacity: .9; position: relative; }
+  .cover .hint { position: absolute; bottom: 7%; left: 0; right: 0; font-size: .78em; opacity: .85; }
+
+  /* ---------- product page ---------- */
+  .prod .page-inner { padding: 6% 7% 5% 9%; }
+  .prod .head { display: flex; justify-content: space-between; align-items: center; font-size: .62em; letter-spacing: .14em; color: #8a7d6b; text-transform: uppercase; font-weight: 700; }
+  .prod .head .dot { color: var(--theme); }
+  .prod .photo {
+    position: relative; flex: 0 0 auto; height: 50%; margin-top: 4%;
+    background: #fff; border-radius: 8px; border: 1px solid #eee3d3;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .prod .photo img { max-width: 92%; max-height: 92%; object-fit: contain; pointer-events: none; }
+  .prod .photo .noimg { color: #c9bca8; font-size: .8em; letter-spacing: .1em; }
+  .prod .off {
+    position: absolute; top: 4%; right: 4%; width: 4.1em; height: 4.1em; border-radius: 50%;
+    background: var(--theme); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 800; line-height: 1; box-shadow: 0 3px 8px rgba(0,0,0,.25); transform: rotate(-10deg);
+  }
+  .prod .off b { font-size: 1.35em; }
+  .prod .off small { font-size: .62em; letter-spacing: .05em; }
+  .prod .promo {
+    position: absolute; left: 0; bottom: 6%; max-width: 88%;
+    background: var(--accent); color: #fff; font-weight: 800; letter-spacing: .04em;
+    padding: .45em .9em .45em .8em; font-size: .78em; text-transform: uppercase;
+    border-radius: 0 999px 999px 0; box-shadow: 0 3px 8px rgba(0,0,0,.2);
+  }
+  .prod .info { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; padding-top: 5%; }
+  .prod .name { font-size: 1.35em; font-weight: 800; line-height: 1.15; color: #1d1a16;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .prod .desc { margin-top: .5em; font-size: .78em; line-height: 1.4; color: #5d5446;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .prod .prices { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: .5em; }
+  .prod .reg { font-size: .8em; color: #8a7d6b; }
+  .prod .reg s { color: #6b6054; }
+  .prod .sale { color: var(--theme); font-weight: 900; font-size: 2.5em; line-height: .95; letter-spacing: -.02em; }
+  .prod .sale .unit { font-size: .32em; font-weight: 700; color: #8a7d6b; letter-spacing: 0; margin-left: .15em; }
+  .prod .sale-label { font-size: .58em; font-weight: 800; letter-spacing: .16em; color: var(--theme); }
+  .prod .save { font-size: .7em; font-weight: 800; color: var(--accent); background: #e7f2ea; border-radius: 4px; padding: .3em .55em; white-space: nowrap; }
+  .prod .foot { margin-top: 4%; padding-top: 3%; border-top: 1px dashed #e2d6c4; font-size: .58em; color: #9a8d7a; display: flex; justify-content: space-between; letter-spacing: .05em; }
+
+  /* ---------- back cover ---------- */
+  .back .page-inner {
+    background: linear-gradient(200deg, var(--accent) 0%, #0b2e19 100%);
+    color: #fff; text-align: center; justify-content: center; align-items: center; padding: 10% 9%;
+  }
+  .back h2 { font-family: Georgia, serif; font-size: 2em; line-height: 1.05; color: var(--gold); }
+  .back .thanks { margin-top: .6em; font-size: .95em; opacity: .9; }
+  .back .info { margin-top: 1.6em; font-size: .9em; line-height: 1.7; }
+  .back .info a { color: #fff; }
+  .back .disc { margin-top: 1.6em; font-size: .62em; opacity: .7; line-height: 1.5; }
+  .back .restart { margin-top: 1.6em; background: var(--gold); color: #2a1a00; border: 0; border-radius: 999px; padding: .65em 1.4em; font-weight: 800; font-size: .85em; }
+
+  /* ---------- bottom toolbar ---------- */
+  .toolbar {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 8px 12px calc(env(safe-area-inset-bottom) + 10px);
+  }
+  .toolbar button {
+    background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.2);
+    height: 42px; min-width: 42px; border-radius: 21px; font-size: 18px; padding: 0 14px; cursor: pointer;
+  }
+  .toolbar button:active { background: rgba(255,255,255,.25); }
+  .toolbar .pg { color: #fff; font-size: 14px; min-width: 74px; text-align: center; font-variant-numeric: tabular-nums; }
+  .toolbar .grid-btn { font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+
+  /* ---------- swipe hint ---------- */
+  .swipe-hint {
+    position: absolute; right: 12%; bottom: 18%; width: 64px; height: 64px; pointer-events: none;
+    animation: swipe 1.8s ease-in-out 3; opacity: 0;
+  }
+  @keyframes swipe {
+    0% { opacity: 0; transform: translateX(0); }
+    20% { opacity: 1; }
+    70% { opacity: 1; transform: translateX(-120px); }
+    100% { opacity: 0; transform: translateX(-140px); }
+  }
+
+  /* ---------- overlays ---------- */
+  .overlay { position: fixed; inset: 0; z-index: 50; display: none; }
+  .overlay.show { display: block; }
+  #gridOverlay { background: rgba(10,2,3,.98); overflow-y: auto; -webkit-overflow-scrolling: touch; padding: calc(env(safe-area-inset-top) + 14px) 14px 30px; }
+  #gridOverlay .gh { display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 14px; }
+  #gridOverlay .gh h3 { font-size: 16px; letter-spacing: .1em; }
+  #gridOverlay .gh button { background: none; border: 1px solid rgba(255,255,255,.4); color: #fff; border-radius: 18px; padding: 6px 14px; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .grid .cell { background: #fffdf8; border-radius: 8px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; }
+  .grid .cell .im { height: 110px; background: #fff; display: flex; align-items: center; justify-content: center; position: relative; }
+  .grid .cell .im img { max-width: 90%; max-height: 90%; object-fit: contain; }
+  .grid .cell .im .tag { position: absolute; left: 0; bottom: 6px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 0 10px 10px 0; max-width: 92%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .grid .cell .tx { padding: 8px; font-size: 12px; }
+  .grid .cell .tx .n { font-weight: 700; color: #222; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+  .grid .cell .tx .p { margin-top: 4px; color: var(--theme); font-weight: 900; font-size: 15px; }
+  .grid .cell .tx .p s { color: #999; font-weight: 400; font-size: 11px; margin-left: 4px; }
+
+  #msgOverlay { background: radial-gradient(ellipse at top, #3b0a10 0%, #0b0203 100%); color: #fff; display: none; align-items: center; justify-content: center; text-align: center; padding: 30px; }
+  #msgOverlay.show { display: flex; }
+  #msgOverlay h2 { font-family: Georgia, serif; font-size: 30px; color: var(--gold); margin-bottom: 12px; }
+  #msgOverlay p { font-size: 16px; line-height: 1.6; opacity: .92; }
+  #msgOverlay .small { margin-top: 18px; font-size: 13px; opacity: .7; }
+
+  .banner { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); z-index: 20; background: var(--gold); color: #3a0a0f; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; white-space: nowrap; display: none; }
+  .banner.show { display: block; }
+
+  .loading { color: #fff; font-size: 14px; letter-spacing: .1em; opacity: .8; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="store" id="topStore"></div>
+    <div class="ends" id="topEnds"></div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="banner" id="banner"></div>
+    <div class="loading" id="loading">LOADING CATALOG…</div>
+    <div id="bookWrap"><div id="book"></div></div>
+    <svg class="swipe-hint" id="swipeHint" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.18)"/>
+      <path d="M26 44V24a3 3 0 0 1 6 0v12l1-1a3 3 0 0 1 4 .5l.5.5a3 3 0 0 1 4 1l.5.8a3 3 0 0 1 4 2.2V46c0 5-3 9-9 9h-2c-4 0-6-2-8-5l-5-7a3 3 0 0 1 4-4z" fill="#fff"/>
+    </svg>
+  </div>
+
+  <div class="toolbar">
+    <button id="btnPrev" aria-label="Previous page">&#8249;</button>
+    <div class="pg" id="pageInfo">–</div>
+    <button id="btnNext" aria-label="Next page">&#8250;</button>
+    <button id="btnGrid" class="grid-btn" aria-label="All items">ALL ITEMS</button>
+  </div>
+
+  <div class="overlay" id="gridOverlay">
+    <div class="gh"><h3>ALL SALE ITEMS</h3><button id="btnCloseGrid">Close ✕</button></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="overlay" id="msgOverlay"><div id="msgBody"></div></div>
+
+<script src="vendor/page-flip.browser.js"></script>
+<script src="js/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.Catalog;
+  var esc = C.escapeHtml;
+  var params = new URLSearchParams(location.search);
+  var isPreview = params.get('preview') === '1';
+
+  var catalog = null, products = [], pageFlip = null, totalPages = 0;
+  var ratio = 1.5; // 높이/폭 (2:3 책 비율)
+
+  /* ---------- 데이터 로드 ---------- */
+  function load() {
+    if (isPreview) {
+      return C.loadLocal().then(function (d) { return d || C.emptyCatalog(); });
+    }
+    return fetch('catalog.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(C.normalize);
+  }
+
+  /* ---------- 페이지 HTML ---------- */
+  var snowSvg = (function () {
+    var s = '<svg class="snow" viewBox="0 0 100 150" preserveAspectRatio="none">';
+    var pts = [[8,12,1.2],[22,30,.8],[85,10,1.4],[70,40,.9],[92,62,1.1],[12,70,1],[30,120,1.3],[78,128,.9],[55,18,.7],[48,140,1],[5,100,.8],[95,100,1.2]];
+    pts.forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="#fff"/>'; });
+    return s + '</svg>';
+  })();
+
+  function coverHtml(s) {
+    var title = (s.eventTitle || 'HOLIDAY SALE EVENT').trim();
+    var words = title.split(/\s+/);
+    var titleHtml;
+    // "HOLIDAY SALE EVENT" → 가운데 SALE 강조
+    var idx = words.map(function (w) { return w.toUpperCase(); }).indexOf('SALE');
+    if (idx >= 0) {
+      titleHtml = (idx > 0 ? '<span>' + esc(words.slice(0, idx).join(' ')) + '</span>' : '') +
+        '<span class="sale">' + esc(words[idx]) + '</span>' +
+        (idx < words.length - 1 ? '<span>' + esc(words.slice(idx + 1).join(' ')) + '</span>' : '');
+    } else {
+      titleHtml = '<span>' + esc(title) + '</span>';
+    }
+    var ends = s.endDate ? '<div class="ribbon">SALE ENDS ' + esc(C.formatDate(s.endDate).toUpperCase()) + '</div>' +
+      '<div class="countdown js-countdown"></div>' : '';
+    return '<div class="page cover" data-density="hard"><div class="page-inner">' + snowSvg +
+      '<div class="frame"></div>' +
+      '<div class="store-name">' + esc(s.storeName) + '</div>' +
+      '<h1>' + titleHtml + '</h1>' +
+      (s.subtitle ? '<div class="subtitle">' + esc(s.subtitle) + '</div>' : '') +
+      ends +
+      '<div class="count">' + products.length + ' items on sale inside</div>' +
+      '<div class="hint">' + esc(s.coverNote) + ' &rarr;</div>' +
+      '</div></div>';
+  }
+
+  function priceBlock(p, s) {
+    var cur = s.currency;
+    var reg = C.toNumber(p.regularPrice), sale = C.toNumber(p.salePrice);
+    var unit = p.unit ? '<span class="unit">/' + esc(p.unit) + '</span>' : '';
+    var left = '', right = '';
+    if (!isNaN(sale)) {
+      left = (!isNaN(reg) && reg > sale ? '<div class="reg">Reg. <s>' + C.money(reg, cur) + '</s></div>' : '') +
+        '<div class="sale-label">SALE PRICE</div>' +
+        '<div class="sale">' + C.money(sale, cur) + unit + '</div>';
+      if (!isNaN(reg) && reg > sale) right = '<div class="save">SAVE ' + C.money(reg - sale, cur) + '</div>';
+    } else if (!isNaN(reg)) {
+      left = '<div class="sale-label">PRICE</div><div class="sale">' + C.money(reg, cur) + unit + '</div>';
+    }
+    return '<div class="prices"><div>' + left + '</div>' + right + '</div>';
+  }
+
+  function productHtml(p, i, s) {
+    var pct = C.percentOff(p.regularPrice, p.salePrice);
+    var img = p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" draggable="false">' : '<div class="noimg">NO IMAGE</div>';
+    return '<div class="page prod"><div class="page-inner">' +
+      '<div class="head"><span>Item ' + (i + 1) + ' of ' + products.length + '</span><span class="dot">&#10052; ' + esc(s.storeName) + '</span></div>' +
+      '<div class="photo">' + img +
+        (pct > 0 ? '<div class="off"><b>' + pct + '%</b><small>OFF</small></div>' : '') +
+        (p.promo ? '<div class="promo">' + esc(p.promo) + '</div>' : '') +
+      '</div>' +
+      '<div class="info">' +
+        '<div class="name">' + esc(p.name || 'Untitled item') + '</div>' +
+        (p.description ? '<div class="desc">' + C.multiline(p.description) + '</div>' : '') +
+        priceBlock(p, s) +
+      '</div>' +
+      '<div class="foot"><span>' + (s.endDate ? 'Valid thru ' + esc(C.formatDate(s.endDate)) : esc(s.eventTitle)) + '</span><span>' + (i + 2) + '</span></div>' +
+      '</div></div>';
+  }
+
+  function backHtml(s) {
+    var info = [];
+    if (s.address) info.push('&#128205; ' + C.multiline(s.address));
+    if (s.phone) info.push('&#128222; <a href="tel:' + esc(s.phone.replace(/[^0-9+]/g, '')) + '">' + esc(s.phone) + '</a>');
+    if (s.hours) info.push('&#128339; ' + C.multiline(s.hours));
+    if (s.website) info.push('&#127760; ' + esc(s.website));
+    return '<div class="page back" data-density="hard"><div class="page-inner">' +
+      '<h2>Happy<br>Holidays!</h2>' +
+      '<div class="thanks">Thank you for shopping at<br><b>' + esc(s.storeName) + '</b></div>' +
+      (info.length ? '<div class="info">' + info.join('<br>') + '</div>' : '') +
+      (s.disclaimer ? '<div class="disc">' + C.multiline(s.disclaimer) + '</div>' : '') +
+      '<button class="restart js-restart">&#8634; Back to cover</button>' +
+      '</div></div>';
+  }
+
+  /* ---------- 책 크기 계산 & 생성 ---------- */
+  function computeSize() {
+    var stage = document.getElementById('stage');
+    var availW = stage.clientWidth - 16;
+    var availH = stage.clientHeight - 12;
+    var w = Math.min(availW, availH / ratio, 560);
+    w = Math.max(220, Math.floor(w));
+    return { w: w, h: Math.floor(w * ratio) };
+  }
+
+  function buildBook(startPage) {
+    var s = catalog.settings;
+    var size = computeSize();
+    document.documentElement.style.setProperty('--pw', size.w + 'px');
+
+    if (pageFlip) { try { pageFlip.destroy(); } catch (e) {} pageFlip = null; }
+    var wrap = document.getElementById('bookWrap');
+    wrap.innerHTML = '<div id="book"></div>';
+    var book = document.getElementById('book');
+    wrap.style.width = size.w + 'px';
+    wrap.style.height = size.h + 'px';
+
+    var html = coverHtml(s);
+    products.forEach(function (p, i) { html += productHtml(p, i, s); });
+    html += backHtml(s);
+    book.innerHTML = html;
+
+    pageFlip = new St.PageFlip(book, {
+      width: size.w,
+      height: size.h,
+      size: 'fixed',
+      showCover: true,
+      usePortrait: true,
+      autoSize: true,
+      drawShadow: true,
+      maxShadowOpacity: 0.6,
+      flippingTime: 750,
+      mobileScrollSupport: false,
+      swipeDistance: 20,
+      startPage: startPage || 0
+    });
+    pageFlip.loadFromHTML(book.querySelectorAll('.page'));
+    totalPages = pageFlip.getPageCount();
+    pageFlip.on('flip', function () { updateInfo(); document.getElementById('swipeHint').style.display = 'none'; });
+    updateInfo();
+    tickCountdown();
+  }
+
+  function updateInfo() {
+    if (!pageFlip) return;
+    var i = pageFlip.getCurrentPageIndex();
+    var label;
+    if (i === 0) label = 'Cover';
+    else if (i === totalPages - 1) label = 'End';
+    else label = i + ' / ' + products.length;
+    document.getElementById('pageInfo').textContent = label;
+    document.getElementById('btnPrev').disabled = i === 0;
+    document.getElementById('btnNext').disabled = i >= totalPages - 1;
+  }
+
+  /* ---------- 카운트다운 ---------- */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tickCountdown() {
+    var end = C.endDateTime(catalog.settings);
+    var top = document.getElementById('topEnds');
+    if (!end) { top.textContent = ''; return; }
+    var diff = end.getTime() - Date.now();
+    if (diff <= 0) {
+      top.textContent = 'SALE ENDED';
+      if (catalog.settings.hideWhenEnded && !isPreview) showEnded();
+      return;
+    }
+    var d = Math.floor(diff / 86400000), h = Math.floor(diff / 3600000) % 24,
+        m = Math.floor(diff / 60000) % 60, sec = Math.floor(diff / 1000) % 60;
+    top.textContent = 'ENDS IN ' + (d > 0 ? d + 'D ' : '') + pad(h) + ':' + pad(m) + ':' + pad(sec);
+    var html = '<div><b>' + d + '</b><small>DAYS</small></div><div><b>' + pad(h) + '</b><small>HRS</small></div>' +
+      '<div><b>' + pad(m) + '</b><small>MIN</small></div><div><b>' + pad(sec) + '</b><small>SEC</small></div>';
+    // portrait 모드는 페이지를 복제하므로 class로 모두 갱신
+    document.querySelectorAll('.js-countdown').forEach(function (el) { el.innerHTML = html; });
+  }
+
+  /* ---------- 오버레이 ---------- */
+  function showMessage(html) {
+    document.getElementById('msgBody').innerHTML = html;
+    document.getElementById('msgOverlay').classList.add('show');
+  }
+
+  function showEnded() {
+    var s = catalog.settings;
+    showMessage('<h2>Thank You!</h2><p>Our <b>' + esc(s.eventTitle) + '</b> has ended.<br>' +
+      'Please visit <b>' + esc(s.storeName) + '</b> for our current deals.</p>' +
+      (s.address || s.phone ? '<p class="small">' + C.multiline(s.address) + (s.phone ? '<br>' + esc(s.phone) : '') + '</p>' : ''));
+  }
+
+  function buildGrid() {
+    var s = catalog.settings;
+    var g = document.getElementById('grid');
+    g.innerHTML = products.map(function (p, i) {
+      var sale = C.toNumber(p.salePrice), reg = C.toNumber(p.regularPrice);
+      var price = !isNaN(sale) ? C.money(sale, s.currency) + (!isNaN(reg) && reg > sale ? '<s>' + C.money(reg, s.currency) + '</s>' : '')
+        : (!isNaN(reg) ? C.money(reg, s.currency) : '');
+      return '<div class="cell" data-page="' + (i + 1) + '"><div class="im">' +
+        (p.image ? '<img loading="lazy" src="' + esc(p.image) + '" alt="">' : '') +
+        (p.promo ? '<span class="tag">' + esc(p.promo) + '</span>' : '') +
+        '</div><div class="tx"><div class="n">' + esc(p.name) + '</div><div class="p">' + price + '</div></div></div>';
+    }).join('');
+  }
+
+  function applyTheme(s) {
+    var root = document.documentElement.style;
+    if (s.themeColor) root.setProperty('--theme', s.themeColor);
+    if (s.accentColor) root.setProperty('--accent', s.accentColor);
+    document.title = s.eventTitle + ' | ' + s.storeName;
+    document.getElementById('topStore').textContent = s.storeName;
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.getElementById('btnPrev').onclick = function () { pageFlip && pageFlip.flipPrev('bottom'); };
+  document.getElementById('btnNext').onclick = function () { pageFlip && pageFlip.flipNext('bottom'); };
+  document.getElementById('btnGrid').onclick = function () { document.getElementById('gridOverlay').classList.add('show'); };
+  document.getElementById('btnCloseGrid').onclick = function () { document.getElementById('gridOverlay').classList.remove('show'); };
+  document.getElementById('grid').addEventListener('click', function (e) {
+    var cell = e.target.closest('.cell');
+    if (!cell || !pageFlip) return;
+    document.getElementById('gridOverlay').classList.remove('show');
+    pageFlip.turnToPage(parseInt(cell.getAttribute('data-page'), 10));
+    updateInfo();
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.js-restart') && pageFlip) { pageFlip.turnToPage(0); updateInfo(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!pageFlip) return;
+    if (e.key === 'ArrowRight') pageFlip.flipNext('bottom');
+    if (e.key === 'ArrowLeft') pageFlip.flipPrev('bottom');
+  });
+
+  var resizeTimer = null, lastW = 0, lastH = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      var st = document.getElementById('stage');
+      // 주소창 높이 변화 같은 작은 변화는 무시
+      if (Math.abs(st.clientWidth - lastW) < 40 && Math.abs(st.clientHeight - lastH) < 80) return;
+      lastW = st.clientWidth; lastH = st.clientHeight;
+      if (catalog) buildBook(pageFlip ? pageFlip.getCurrentPageIndex() : 0);
+    }, 250);
+  });
+
+  /* ---------- 시작 ---------- */
+  load().then(function (data) {
+    catalog = data;
+    products = C.activeProducts(catalog);
+    var s = catalog.settings;
+    applyTheme(s);
+    document.getElementById('loading').style.display = 'none';
+
+    var banner = document.getElementById('banner');
+    var start = C.startDateTime(s), end = C.endDateTime(s);
+    if (isPreview) { banner.textContent = 'ADMIN PREVIEW (not published)'; banner.classList.add('show'); }
+    else if (start && start.getTime() > Date.now()) { banner.textContent = 'SALE STARTS ' + C.formatDate(s.startDate).toUpperCase(); banner.classList.add('show'); }
+    else if (end && end.getTime() < Date.now() && !s.hideWhenEnded) { banner.textContent = 'THIS SALE HAS ENDED'; banner.classList.add('show'); }
+
+    var st = document.getElementById('stage');
+    lastW = st.clientWidth; lastH = st.clientHeight;
+    buildBook(0);
+    buildGrid();
+    setInterval(tickCountdown, 1000);
+    if (products.length) {
+      setTimeout(function () { document.getElementById('swipeHint').style.display = 'none'; }, 6000);
+    }
+  }).catch(function (err) {
+    document.getElementById('loading').style.display = 'none';
+    showMessage('<h2>Coming Soon</h2><p>The sale catalog is being prepared.<br>Please check back shortly.</p><p class="small">' + esc(err.message) + '</p>');
+  });
+})();
+</script>
+</body>
+</html>

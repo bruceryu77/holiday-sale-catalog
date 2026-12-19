@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HOLIDAY SALE EVENT · 관리자</title>
+<style>
+  :root { --red: #b3121f; --green: #14532d; --bg: #f4f1ec; --line: #e3ddd2; --text: #2a2622; --muted: #7b7268; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: var(--bg); color: var(--text); font-size: 15px; }
+  header { background: linear-gradient(120deg, #7a0c14, var(--red)); color: #fff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; position: sticky; top: 0; z-index: 20; }
+  header h1 { margin: 0; font-size: 18px; letter-spacing: .04em; }
+  header h1 small { font-weight: 400; opacity: .8; font-size: 13px; margin-left: 6px; }
+  header .right { display: flex; gap: 8px; align-items: center; }
+  .saved { font-size: 12px; opacity: .85; }
+  nav { display: flex; gap: 4px; padding: 10px 14px 0; background: #fff; border-bottom: 1px solid var(--line); overflow-x: auto; position: sticky; top: 56px; z-index: 19; }
+  nav button { border: 0; background: none; padding: 10px 14px; font-size: 15px; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
+  nav button.on { color: var(--red); border-bottom-color: var(--red); }
+  main { max-width: 1000px; margin: 0 auto; padding: 18px 14px 80px; }
+  .tab { display: none; }
+  .tab.on { display: block; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 4px; font-size: 17px; }
+  .card .sub { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: 8px; padding: 9px 14px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: #faf8f4; }
+  .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary:hover { background: #9a0f1a; }
+  .btn.green { background: var(--green); border-color: var(--green); color: #fff; }
+  .btn.ghost { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.35); color: #fff; }
+  .btn.danger { color: #b00020; border-color: #f0c8cc; }
+  .btn.sm { padding: 6px 10px; font-size: 13px; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } nav { position: static; } }
+  label.f { display: block; font-size: 13px; font-weight: 700; color: #4b443d; }
+  label.f span.hint { font-weight: 400; color: var(--muted); }
+  input[type=text], input[type=number], input[type=date], input[type=time], input[type=url], input[type=password], textarea, select {
+    width: 100%; margin-top: 5px; padding: 10px 11px; border: 1px solid #d6cfc3; border-radius: 8px; font-size: 15px; font-family: inherit; background: #fff;
+  }
+  textarea { resize: vertical; min-height: 64px; }
+  input[type=color] { margin-top: 5px; width: 60px; height: 40px; border: 1px solid #d6cfc3; border-radius: 8px; padding: 2px; background: #fff; }
+  .full { grid-column: 1 / -1; }
+
+  /* product list */
+  .summary { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pill { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; }
+  .pill b { color: var(--red); }
+  .plist { list-style: none; margin: 0; padding: 0; }
+  .pitem { display: grid; grid-template-columns: 34px 64px 1fr auto; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; background: #fff; }
+  .pitem.off { opacity: .5; }
+  .pitem .no { font-weight: 800; color: var(--muted); text-align: center; font-size: 13px; }
+  .pitem .no small { display: block; font-weight: 400; font-size: 10px; }
+  .pitem .th { width: 64px; height: 64px; border-radius: 8px; background: #faf8f4; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .pitem .th img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .pitem .nm { font-weight: 700; }
+  .pitem .meta { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .pitem .meta .sp { color: var(--red); font-weight: 800; }
+  .pitem .meta .tag { background: var(--green); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: 4px; }
+  .pitem .acts { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  @media (max-width: 640px) {
+    .pitem { grid-template-columns: 28px 56px 1fr; }
+    .pitem .th { width: 56px; height: 56px; }
+    .pitem .acts { grid-column: 1 / -1; justify-content: flex-start; }
+  }
+  .empty { text-align: center; padding: 40px 10px; color: var(--muted); }
+
+  /* modal */
+  dialog { border: 0; border-radius: 14px; padding: 0; width: min(680px, 96vw); max-height: 94vh; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  dialog::backdrop { background: rgba(20,10,10,.55); }
+  .mhead { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: #fff; z-index: 2; }
+  .mhead h3 { margin: 0; font-size: 17px; }
+  .mbody { padding: 18px; }
+  .mfoot { padding: 12px 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; position: sticky; bottom: 0; background: #fff; }
+  .photo-box { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .photo-prev { width: 140px; height: 140px; border: 2px dashed #d6cfc3; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #faf8f4; color: var(--muted); font-size: 12px; text-align: center; cursor: pointer; }
+  .photo-prev img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .chip { border: 1px solid #cfe3d6; background: #eef7f1; color: var(--green); border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .calc { margin-top: 8px; font-size: 13px; color: var(--green); font-weight: 700; min-height: 18px; }
+  .switch { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .switch input { width: 18px; height: 18px; }
+
+  /* QR & flyer */
+  .qr-wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  #qrPreview { width: 200px; height: 200px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+  #qrPreview svg { width: 100%; height: 100%; display: block; }
+  .flyer-stage { background: #ddd6ca; border-radius: 10px; padding: 14px; overflow: hidden; }
+  .flyer-scale { transform-origin: top left; }
+
+  /* log */
+  .log { background: #1e1b18; color: #d8f5dd; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; border-radius: 8px; padding: 10px 12px; max-height: 240px; overflow: auto; white-space: pre-wrap; margin-top: 10px; display: none; }
+  .log.show { display: block; }
+  .note { background: #fff8e6; border: 1px solid #f1dfae; border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.6; color: #5b4a1d; }
+  .note code { background: #fff; padding: 1px 5px; border-radius: 4px; }
+  ol.steps { margin: 6px 0 0; padding-left: 20px; line-height: 1.7; font-size: 13px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: #222; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: .25s; pointer-events: none; z-index: 100; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ---------- FLYER (Letter 8.5 x 11 in = 816 x 1056 CSS px) ---------- */
+  .flyer { width: 816px; height: 1056px; background: #fffdf8; position: relative; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #222;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; display: flex; flex-direction: column; }
+  .flyer .fh { flex: 0 0 auto; background: linear-gradient(160deg, var(--fl-theme) 0%, #5e0910 100%); color: #fff; text-align: center; padding: 34px 40px 30px; position: relative; }
+  .flyer .fh::after { content: ""; position: absolute; inset: 12px; border: 2px solid rgba(233,185,73,.8); pointer-events: none; }
+  .flyer .fh .st { color: #e9b949; font-weight: 800; letter-spacing: .28em; font-size: 18px; text-transform: uppercase; }
+  .flyer .fh .tt { font-family: Georgia, "Times New Roman", serif; font-weight: 800; font-size: 66px; line-height: 1; margin-top: 12px; letter-spacing: .01em; }
+  .flyer .fh .sb { font-size: 20px; margin-top: 10px; opacity: .95; }
+  .flyer .fh .rb { display: inline-block; margin-top: 16px; background: #e9b949; color: #3a0a0f; font-weight: 900; font-size: 19px; padding: 8px 26px; border-radius: 999px; letter-spacing: .05em; }
+  .flyer .fp { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 14px; padding: 18px 30px; }
+  .flyer .fc { background: #fff; border: 1px solid #eadfcd; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .flyer .fc .im { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; padding: 8px; min-height: 0; position: relative; }
+  .flyer .fc .im img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .flyer .fc .off { position: absolute; top: 8px; right: 8px; background: var(--fl-theme); color: #fff; border-radius: 50%; width: 54px; height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 17px; line-height: 1; transform: rotate(-10deg); }
+  .flyer .fc .off small { font-size: 10px; }
+  .flyer .fc .pr { position: absolute; left: 0; bottom: 8px; background: var(--fl-accent); color: #fff; font-weight: 800; font-size: 12px; padding: 4px 10px 4px 8px; border-radius: 0 999px 999px 0; max-width: 92%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; }
+  .flyer .fc .tx { padding: 8px 12px 10px; border-top: 1px dashed #eadfcd; }
+  .flyer .fc .nm { font-weight: 800; font-size: 15px; line-height: 1.2; height: 2.4em; overflow: hidden; }
+  .flyer .fc .pz { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+  .flyer .fc .sp { color: var(--fl-theme); font-weight: 900; font-size: 28px; letter-spacing: -.02em; }
+  .flyer .fc .rp { color: #888; font-size: 14px; text-decoration: line-through; }
+  .flyer .fq { flex: 0 0 auto; display: flex; align-items: center; gap: 28px; padding: 22px 44px 30px; background: #f6efe2; border-top: 4px solid var(--fl-accent); }
+  .flyer .fq .qr { background: #fff; padding: 10px; border-radius: 10px; border: 2px solid #222; flex: 0 0 auto; }
+  .flyer .fq .qr svg { display: block; }
+  .flyer .fq .qt { flex: 1 1 auto; }
+  .flyer .fq .hl { font-size: 30px; font-weight: 900; color: var(--fl-theme); line-height: 1.1; }
+  .flyer .fq .how { font-size: 16px; margin-top: 8px; color: #333; line-height: 1.45; }
+  .flyer .fq .url { font-size: 13px; margin-top: 8px; color: #555; word-break: break-all; }
+  .flyer .fq .si { margin-top: 12px; font-size: 14px; color: #333; line-height: 1.5; font-weight: 600; }
+  .flyer .fq .ds { margin-top: 6px; font-size: 11px; color: #777; }
+  .flyer.big-qr .fp { flex-direction: column; flex-wrap: nowrap; align-items: center; }
+  .flyer.big-qr .bq { background: #fff; padding: 16px; border: 3px solid #222; border-radius: 14px; }
+  .flyer.big-qr .bq svg { display: block; }
+  .flyer.big-qr .bhl { font-size: 36px; font-weight: 900; color: var(--fl-theme); text-align: center; margin-top: 18px; }
+
+  #printArea { display: none; }
+  @page { size: letter portrait; margin: 0; }
+  @media print {
+    html, body { background: #fff !important; margin: 0 !important; }
+    body > *:not(#printArea) { display: none !important; }
+    #printArea { display: block !important; }
+    #printArea .flyer { page-break-after: avoid; break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>HOLIDAY SALE EVENT <small>관리자</small></h1>
+  <div class="right">
+    <span class="saved" id="savedState">불러오는 중…</span>
+    <a class="btn ghost sm" href="index.html?preview=1" target="_blank" rel="noopener">📖 미리보기</a>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button data-tab="products" class="on">🛍️ 상품 페이지</button>
+  <button data-tab="settings">⚙️ 행사 설정</button>
+  <button data-tab="qr">🔳 QR · 전단지</button>
+  <button data-tab="data">☁️ 게시 · 백업</button>
+</nav>
+
+<main>
+  <!-- ================= PRODUCTS ================= -->
+  <section class="tab on" id="tab-products">
+    <div class="summary" id="summary"></div>
+    <div class="card">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <h2>상품 페이지 목록</h2>
+          <p class="sub" style="margin:0">한 페이지에 한 상품. 순서대로 카탈로그 페이지가 만들어집니다. (↑↓로 순서 변경)</p>
+        </div>
+        <button class="btn primary" id="btnAdd">＋ 상품 추가</button>
+      </div>
+      <ul class="plist" id="plist" style="margin-top:14px"></ul>
+    </div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section class="tab" id="tab-settings">
+    <div class="card">
+      <h2>행사 정보</h2>
+      <p class="sub">카탈로그 표지와 전단지에 표시됩니다. 입력하면 자동 저장됩니다.</p>
+      <div class="grid2">
+        <label class="f">매장 이름 (Store name)<input type="text" data-s="storeName"></label>
+        <label class="f">행사 제목 (Event title)<input type="text" data-s="eventTitle"></label>
+        <label class="f full">부제목 (Subtitle)<input type="text" data-s="subtitle"></label>
+        <label class="f">세일 시작일 <span class="hint">(선택)</span><input type="date" data-s="startDate"></label>
+        <label class="f">세일 종료일 (Sale end date)<input type="date" data-s="endDate"></label>
+        <label class="f">종료 시각 <span class="hint">(매장 현지시간)</span><input type="time" data-s="endTime"></label>
+        <label class="f">통화 기호 (Currency)<input type="text" data-s="currency" maxlength="4"></label>
+        <label class="f full"><span class="switch"><input type="checkbox" data-s="hideWhenEnded"> 세일 종료 후에는 카탈로그 대신 "세일 종료" 안내 화면 표시</span></label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>매장 연락처</h2>
+      <p class="sub">카탈로그 마지막 페이지와 전단지 하단에 표시됩니다.</p>
+      <div class="grid2">
+        <label class="f">전화번호<input type="text" data-s="phone" placeholder="(555) 123-4567"></label>
+        <label class="f">웹사이트<input type="text" data-s="website"></label>
+        <label class="f">주소<textarea data-s="address" rows="2"></textarea></label>
+        <label class="f">영업시간<textarea data-s="hours" rows="2"></textarea></label>
+        <label class="f full">안내 문구 (Disclaimer)<textarea data-s="disclaimer" rows="2"></textarea></label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>디자인</h2>
+      <div class="grid2">
+        <label class="f">메인 색상 (표지·가격)<br><input type="color" data-s="themeColor"></label>
+        <label class="f">보조 색상 (특별할인 배지·뒷표지)<br><input type="color" data-s="accentColor"></label>
+        <label class="f full">표지 안내 문구<input type="text" data-s="coverNote"></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QR & FLYER ================= -->
+  <section class="tab" id="tab-qr">
+    <div class="card">
+      <h2>QR 코드</h2>
+      <p class="sub">고객이 스캔하면 열릴 <b>고객용 카탈로그 주소</b>를 입력하세요. (게시된 웹사이트 주소)</p>
+      <div class="qr-wrap">
+        <div id="qrPreview"></div>
+        <div style="flex:1; min-width: 240px">
+          <label class="f">카탈로그 주소 (URL)<input type="url" data-s="catalogUrl" placeholder="https://계정.github.io/holiday-sale-catalog/"></label>
+          <div class="row" style="margin-top:10px">
+            <button class="btn sm" id="btnSuggestUrl">현재 사이트 주소 사용</button>
+            <button class="btn sm" id="btnOpenUrl">주소 열어보기</button>
+            <button class="btn sm green" id="btnQrPng">QR 이미지(PNG) 다운로드</button>
+          </div>
+          <p class="sub" style="margin-top:10px" id="qrMsg"></p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Letter Size 광고 전단지 (8.5 × 11 in)</h2>
+      <p class="sub">매장 창문에 붙일 전단지입니다. 상품 목록의 앞쪽 상품이 대표 상품으로 들어갑니다.</p>
+      <div class="grid2">
+        <label class="f">QR 안내 문구<input type="text" data-s="flyerHeadline"></label>
+        <label class="f">전단지 대표 상품 수
+          <select data-s="flyerFeatured">
+            <option value="0">0개 (큰 QR 코드만)</option><option value="1">1개</option><option value="2">2개</option>
+            <option value="3">3개</option><option value="4">4개</option><option value="6">6개</option>
+          </select>
+        </label>
+      </div>
+      <div class="row" style="margin:14px 0">
+        <button class="btn primary" id="btnPrint">🖨️ 전단지 인쇄</button>
+        <span class="sub" style="margin:0">인쇄창에서 용지: <b>Letter</b>, 여백: <b>없음</b>, <b>배경 그래픽</b> 체크</span>
+      </div>
+      <div class="flyer-stage" id="flyerStage"><div class="flyer-scale" id="flyerScale"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= PUBLISH & DATA ================= -->
+  <section class="tab" id="tab-data">
+    <div class="card">
+      <h2>① 웹사이트에 게시 (GitHub 자동 게시)</h2>
+      <p class="sub">버튼 한 번으로 고객용 카탈로그(<code>catalog.json</code>와 상품 사진)를 GitHub 저장소에 올립니다. GitHub Pages가 1~2분 안에 반영합니다.</p>
+      <div class="grid2">
+        <label class="f">GitHub 계정 (owner)<input type="text" id="ghOwner" placeholder="github-account"></label>
+        <label class="f">저장소 (repository)<input type="text" id="ghRepo" placeholder="holiday-sale-catalog"></label>
+        <label class="f">브랜치 (branch)<input type="text" id="ghBranch" placeholder="main"></label>
+        <label class="f">카탈로그 폴더 <span class="hint">(저장소 맨 위면 비워 두기)</span><input type="text" id="ghFolder" placeholder=""></label>
+        <label class="f full">Access Token <span class="hint">(이 기기 브라우저에만 저장됩니다)</span><input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off"></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="btnPublish">🚀 지금 게시하기</button>
+        <button class="btn sm" id="btnSaveGh">설정 저장</button>
+        <button class="btn sm danger" id="btnForgetToken">토큰 지우기</button>
+      </div>
+      <div class="log" id="pubLog"></div>
+      <details style="margin-top:14px">
+        <summary style="cursor:pointer; font-weight:700; font-size:14px">Access Token 만드는 방법 (최초 1회)</summary>
+        <ol class="steps">
+          <li>GitHub 로그인 → 오른쪽 위 프로필 → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b></li>
+          <li>Repository access: <b>Only select repositories</b> → 이 저장소만 선택</li>
+          <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
+          <li>생성된 토큰(<code>github_pat_…</code>)을 위 칸에 붙여넣고 <b>설정 저장</b></li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>② 수동 게시 파일</h2>
+      <p class="sub">토큰 없이 게시하려면, 사진이 포함된 <code>catalog.json</code>을 내려받아 GitHub 웹사이트에서 <code>catalog/</code> 폴더에 업로드(덮어쓰기)하세요.</p>
+      <button class="btn" id="btnExportPublish">⬇️ 게시용 catalog.json 다운로드</button>
+    </div>
+
+    <div class="card">
+      <h2>③ 데이터 저장 · 내보내기 · 가져오기</h2>
+      <p class="sub">작업 내용은 이 기기 브라우저(IndexedDB)에 자동 저장됩니다. 다른 기기로 옮기거나 보관하려면 백업 파일을 만드세요.</p>
+      <div class="row">
+        <button class="btn green" id="btnBackup">💾 전체 백업 (JSON, 사진 포함)</button>
+        <label class="btn">📂 백업 불러오기<input type="file" id="fileBackup" accept=".json,application/json" hidden></label>
+        <button class="btn" id="btnLoadSite">🌐 게시된 카탈로그 불러오기</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="btnCsv">📊 상품 목록 CSV (엑셀) 내보내기</button>
+        <label class="btn">📥 CSV로 상품 일괄 추가<input type="file" id="fileCsv" accept=".csv,text/csv" hidden></label>
+      </div>
+      <p class="sub" style="margin-top:10px">CSV 열 이름: <code>name, description, regularPrice, salePrice, unit, promo</code> (한글 <code>상품명, 설명, 정가, 할인가, 단위, 특별할인</code>도 가능). 사진은 추가 후 각 상품에서 올리세요.</p>
+      <hr style="border:0; border-top:1px solid var(--line); margin:16px 0">
+      <button class="btn danger sm" id="btnReset">모든 데이터 초기화</button>
+    </div>
+  </section>
+</main>
+
+<!-- ================= PRODUCT EDITOR ================= -->
+<dialog id="editor">
+  <form method="dialog" id="editForm">
+    <div class="mhead"><h3 id="edTitle">상품 편집</h3><button type="button" class="btn sm" id="edClose">✕</button></div>
+    <div class="mbody">
+      <div class="photo-box">
+        <div class="photo-prev" id="edPhoto">사진을 올리려면<br>여기를 누르세요</div>
+        <div>
+          <label class="btn">📷 사진 선택 / 촬영<input type="file" id="edFile" accept="image/*" hidden></label>
+          <button type="button" class="btn sm danger" id="edRemovePhoto" style="margin-top:8px">사진 삭제</button>
+          <p class="sub" style="margin:8px 0 0">자동으로 크기를 줄여 저장합니다.<br>흰 배경 사진이 가장 보기 좋습니다.</p>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:16px">
+        <label class="f full">상품명 (Product name) *<input type="text" id="edName" required></label>
+        <label class="f full">상품 설명 (Description)<textarea id="edDesc" rows="3"></textarea></label>
+        <label class="f">REGULAR PRICE (정가)<input type="number" id="edReg" step="0.01" min="0" inputmode="decimal" placeholder="9.99"></label>
+        <label class="f">DISCOUNT PRICE (할인가)<input type="number" id="edSale" step="0.01" min="0" inputmode="decimal" placeholder="4.99"></label>
+        <label class="f">단위 <span class="hint">(ea, lb, pack…)</span><input type="text" id="edUnit" placeholder="ea"></label>
+        <label class="f">페이지 위치<select id="edPos"></select></label>
+        <label class="f full">특별 할인 문구 (Buy One Get One 등)
+          <input type="text" id="edPromo" placeholder="BUY ONE GET ONE FREE">
+          <div class="chips" id="edChips"></div>
+        </label>
+        <div class="full calc" id="edCalc"></div>
+        <label class="full switch"><input type="checkbox" id="edActive"> 카탈로그에 표시 (체크 해제 시 숨김)</label>
+      </div>
+    </div>
+    <div class="mfoot">
+      <button type="button" class="btn danger" id="edDelete">삭제</button>
+      <div class="row">
+        <button type="button" class="btn" id="edCancel">취소</button>
+        <button type="submit" class="btn primary" id="edSave">저장</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<div id="printArea"></div>
+<div class="toast" id="toast"></div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="js/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.Catalog, esc = C.escapeHtml;
+  var cat = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var PROMO_PRESETS = ['BUY ONE GET ONE FREE', 'BUY 2 GET 1 FREE', 'BUY ONE GET ONE 50% OFF', '2 FOR $5', '50% OFF', 'LIMITED TIME', 'HOT DEAL', 'NEW ARRIVAL', 'WHILE SUPPLIES LAST'];
+
+  /* ---------------- 공통 ---------------- */
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  var saveTimer = null;
+  function save(immediate) {
+    $('savedState').textContent = '저장 중…';
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      C.saveLocal(cat).then(function () {
+        $('savedState').textContent = '✓ 자동 저장됨 ' + new Date().toLocaleTimeString();
+      }).catch(function (e) {
+        $('savedState').textContent = '⚠ 저장 실패';
+        alert('저장 실패: ' + e.message + '\n(브라우저 저장 공간이 부족할 수 있습니다. 백업을 먼저 받아두세요.)');
+      });
+    }, immediate ? 0 : 400);
+  }
+
+  function download(filename, text, mime) {
+    var blob = text instanceof Blob ? text : new Blob([text], { type: mime || 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  /* 사진 → 축소된 JPEG data URL */
+  function compressImage(file, maxDim, quality) {
+    maxDim = maxDim || 1000; quality = quality || 0.82;
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var w = img.naturalWidth, h = img.naturalHeight;
+        var sc = Math.min(1, maxDim / Math.max(w, h));
+        var cw = Math.round(w * sc), ch = Math.round(h * sc);
+        var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+        var ctx = cv.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, ch); // 투명 PNG → 흰 배경
+        ctx.drawImage(img, 0, 0, cw, ch);
+        URL.revokeObjectURL(url);
+        resolve(cv.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('이미지를 읽을 수 없습니다 (HEIC는 JPG로 변환 후 올려주세요)')); };
+      img.src = url;
+    });
+  }
+
+  /* 경로 이미지(images/..) → data URL (백업용) */
+  function pathToDataUrl(path) {
+    return fetch(path).then(function (r) { if (!r.ok) throw new Error(path); return r.blob(); })
+      .then(function (b) {
+        return new Promise(function (res) { var fr = new FileReader(); fr.onload = function () { res(fr.result); }; fr.readAsDataURL(b); });
+      });
+  }
+
+  /* ---------------- 탭 ---------------- */
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-tab]'); if (!b) return;
+    document.querySelectorAll('#tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t.id === 'tab-' + b.dataset.tab); });
+    if (b.dataset.tab === 'qr') renderQrTab();
+  });
+
+  /* ---------------- 상품 목록 ---------------- */
+  function renderSummary() {
+    var act = C.activeProducts(cat).length, s = cat.settings;
+    var end = C.endDateTime(s), endTxt = '종료일 미설정';
+    if (end) {
+      var days = Math.ceil((end - Date.now()) / 86400000);
+      endTxt = '종료 ' + s.endDate + (days >= 0 ? ' (D-' + days + ')' : ' (종료됨)');
+    }
+    $('summary').innerHTML =
+      '<span class="pill">상품 <b>' + cat.products.length + '</b>개 (표시 ' + act + ')</span>' +
+      '<span class="pill">카탈로그 <b>' + (act + 2) + '</b>페이지 (표지·뒷표지 포함)</span>' +
+      '<span class="pill">' + esc(endTxt) + '</span>';
+  }
+
+  function renderList() {
+    var s = cat.settings, ul = $('plist');
+    renderSummary();
+    if (!cat.products.length) {
+      ul.innerHTML = '<li class="empty">아직 상품이 없습니다.<br>오른쪽 위 <b>＋ 상품 추가</b>를 눌러 첫 페이지를 만드세요.</li>';
+      return;
+    }
+    var pageNo = 0;
+    ul.innerHTML = cat.products.map(function (p, i) {
+      var on = p.active !== false;
+      if (on) pageNo++;
+      var pct = C.percentOff(p.regularPrice, p.salePrice);
+      var sale = C.money(p.salePrice, s.currency), reg = C.money(p.regularPrice, s.currency);
+      var price = sale ? '<span class="sp">' + sale + '</span>' + (reg ? ' <s>' + reg + '</s>' : '') + (pct ? ' · ' + pct + '% OFF' : '') : (reg || '가격 없음');
+      return '<li class="pitem' + (on ? '' : ' off') + '" data-i="' + i + '">' +
+        '<div class="no">' + (i + 1) + '<small>' + (on ? 'p.' + (pageNo + 1) : '숨김') + '</small></div>' +
+        '<div class="th">' + (p.image ? '<img src="' + esc(p.image) + '" alt="">' : '📷') + '</div>' +
+        '<div><div class="nm">' + esc(p.name || '(이름 없음)') + '</div>' +
+        '<div class="meta">' + price + (p.promo ? '<span class="tag">' + esc(p.promo) + '</span>' : '') + '</div></div>' +
+        '<div class="acts">' +
+          '<button class="btn sm" data-act="up"' + (i === 0 ? ' disabled' : '') + ' title="위로">↑</button>' +
+          '<button class="btn sm" data-act="down"' + (i === cat.products.length - 1 ? ' disabled' : '') + ' title="아래로">↓</button>' +
+          '<button class="btn sm" data-act="toggle">' + (on ? '숨기기' : '표시') + '</button>' +
+          '<button class="btn sm" data-act="dup">복제</button>' +
+          '<button class="btn sm primary" data-act="edit">수정</button>' +
+          '<button class="btn sm danger" data-act="del">삭제</button>' +
+        '</div></li>';
+    }).join('');
+  }
+
+  $('plist').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]');
+    var li = e.target.closest('.pitem'); if (!li) return;
+    var i = parseInt(li.dataset.i, 10), arr = cat.products;
+    var act = b ? b.dataset.act : (e.target.closest('.th, .nm') ? 'edit' : null);
+    if (!act) return;
+    if (act === 'up' && i > 0) { arr.splice(i - 1, 0, arr.splice(i, 1)[0]); }
+    else if (act === 'down' && i < arr.length - 1) { arr.splice(i + 1, 0, arr.splice(i, 1)[0]); }
+    else if (act === 'toggle') { arr[i].active = arr[i].active === false; }
+    else if (act === 'dup') { var c = JSON.parse(JSON.stringify(arr[i])); c.id = C.newProduct().id; c.name += ' (copy)'; arr.splice(i + 1, 0, c); }
+    else if (act === 'del') { if (!confirm('"' + (arr[i].name || '이 상품') + '" 페이지를 삭제할까요?')) return; arr.splice(i, 1); }
+    else if (act === 'edit') { openEditor(i); return; }
+    save(); renderList();
+  });
+
+  /* ---------------- 상품 편집기 ---------------- */
+  var edIndex = -1, edImage = '';
+  $('edChips').innerHTML = PROMO_PRESETS.map(function (t) { return '<button type="button" class="chip">' + esc(t) + '</button>'; }).join('');
+  $('edChips').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip'); if (c) { $('edPromo').value = c.textContent; updateCalc(); }
+  });
+
+  function openEditor(i) {
+    var isNew = i < 0;
+    var p = isNew ? C.newProduct() : cat.products[i];
+    edIndex = i; edImage = p.image || '';
+    $('edTitle').textContent = isNew ? '새 상품 추가' : '상품 수정 (#' + (i + 1) + ')';
+    $('edName').value = p.name; $('edDesc').value = p.description;
+    $('edReg').value = p.regularPrice; $('edSale').value = p.salePrice;
+    $('edUnit').value = p.unit; $('edPromo').value = p.promo;
+    $('edActive').checked = p.active !== false;
+    var n = cat.products.length + (isNew ? 1 : 0);
+    var opts = '';
+    for (var k = 0; k < n; k++) opts += '<option value="' + k + '">' + (k + 1) + '번째' + (k === n - 1 ? ' (맨 끝)' : '') + '</option>';
+    $('edPos').innerHTML = opts;
+    $('edPos').value = String(isNew ? n - 1 : i);
+    $('edDelete').style.visibility = isNew ? 'hidden' : 'visible';
+    renderEdPhoto(); updateCalc();
+    $('editor').showModal();
+    if (isNew) setTimeout(function () { $('edName').focus(); }, 50);
+  }
+
+  function renderEdPhoto() {
+    $('edPhoto').innerHTML = edImage ? '<img src="' + esc(edImage) + '" alt="">' : '사진을 올리려면<br>여기를 누르세요';
+    $('edRemovePhoto').style.display = edImage ? '' : 'none';
+  }
+
+  function updateCalc() {
+    var r = C.toNumber($('edReg').value), s = C.toNumber($('edSale').value);
+    var msg = '';
+    if (!isNaN(r) && !isNaN(s)) {
+      if (s >= r) msg = '⚠ 할인가가 정가보다 같거나 높습니다.';
+      else msg = '할인율 ' + C.percentOff(r, s) + '% · 고객 절약 ' + C.money(r - s, cat.settings.currency);
+    } else if (!isNaN(r) && $('edPromo').value) msg = '정가 + 특별할인 문구로 표시됩니다.';
+    $('edCalc').textContent = msg;
+  }
+  ['edReg', 'edSale', 'edPromo'].forEach(function (id) { $(id).addEventListener('input', updateCalc); });
+
+  $('edPhoto').onclick = function () { $('edFile').click(); };
+  $('edFile').onchange = function () {
+    var f = this.files[0]; if (!f) return;
+    $('edPhoto').textContent = '처리 중…';
+    compressImage(f).then(function (d) { edImage = d; renderEdPhoto(); })
+      .catch(function (e) { alert(e.message); renderEdPhoto(); });
+    this.value = '';
+  };
+  $('edRemovePhoto').onclick = function () { edImage = ''; renderEdPhoto(); };
+  $('edClose').onclick = $('edCancel').onclick = function () { $('editor').close(); };
+  $('edDelete').onclick = function () {
+    if (edIndex < 0) return;
+    if (!confirm('이 상품 페이지를 삭제할까요?')) return;
+    cat.products.splice(edIndex, 1); save(); renderList(); $('editor').close();
+  };
+  $('editForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('edName').value.trim();
+    if (!name) { alert('상품명을 입력하세요.'); return; }
+    var p = edIndex < 0 ? C.newProduct() : cat.products[edIndex];
+    p.name = name;
+    p.description = $('edDesc').value.trim();
+    p.regularPrice = $('edReg').value.trim();
+    p.salePrice = $('edSale').value.trim();
+    p.unit = $('edUnit').value.trim();
+    p.promo = $('edPromo').value.trim();
+    p.image = edImage;
+    p.active = $('edActive').checked;
+    if (edIndex >= 0) cat.products.splice(edIndex, 1);
+    var pos = Math.min(parseInt($('edPos').value, 10), cat.products.length);
+    cat.products.splice(pos, 0, p);
+    save(); renderList(); $('editor').close();
+    toast('저장했습니다');
+  });
+  $('btnAdd').onclick = function () { openEditor(-1); };
+
+  /* ---------------- 행사 설정 바인딩 ---------------- */
+  function bindSettings() {
+    document.querySelectorAll('[data-s]').forEach(function (el) {
+      var k = el.dataset.s, v = cat.settings[k];
+      if (el.type === 'checkbox') el.checked = !!v; else el.value = v === undefined ? '' : v;
+    });
+  }
+  document.querySelectorAll('[data-s]').forEach(function (el) {
+    el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' || el.type === 'color' ? 'change' : 'input', function () {
+      var k = el.dataset.s;
+      if (el.type === 'checkbox') cat.settings[k] = el.checked;
+      else if (k === 'flyerFeatured') cat.settings[k] = parseInt(el.value, 10) || 0;
+      else cat.settings[k] = el.value;
+      save(); renderSummary();
+      if (k === 'catalogUrl' || el.closest('#tab-qr')) renderQrTab();
+    });
+  });
+
+  /* ---------------- QR ---------------- */
+  function makeQr(text) {
+    var qr = qrcode(0, 'M'); qr.addData(text); qr.make(); return qr;
+  }
+  function qrSvg(text, sizePx) {
+    var qr = makeQr(text), n = qr.getModuleCount(), q = 2; // quiet zone (modules)
+    var d = '';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) d += 'M' + (c + q) + ' ' + (r + q) + 'h1v1h-1z';
+    var vb = n + q * 2;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + vb + ' ' + vb + '" width="' + sizePx + '" height="' + sizePx + '" shape-rendering="crispEdges">' +
+      '<rect width="' + vb + '" height="' + vb + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  }
+  function currentUrl() { return (cat.settings.catalogUrl || '').trim(); }
+
+  function renderQrTab() {
+    var url = currentUrl();
+    if (url) {
+      $('qrPreview').innerHTML = qrSvg(url, 184);
+      $('qrMsg').innerHTML = /^https?:\/\//i.test(url) ? '휴대폰 카메라로 위 QR을 스캔해 카탈로그가 열리는지 꼭 확인하세요.' : '⚠ 주소는 https:// 로 시작해야 합니다.';
+    } else {
+      $('qrPreview').innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#999;font-size:13px;text-align:center">주소를 입력하면<br>QR이 생성됩니다</div>';
+      $('qrMsg').textContent = '';
+    }
+    renderFlyerPreview();
+  }
+
+  $('btnSuggestUrl').onclick = function () {
+    if (location.protocol === 'file:') { alert('파일로 열려 있어 주소를 알 수 없습니다. 게시된 웹사이트 주소를 직접 입력하세요.'); return; }
+    var u = location.origin + location.pathname.replace(/admin\.html$/, '');
+    cat.settings.catalogUrl = u; bindSettings(); save(); renderQrTab();
+  };
+  $('btnOpenUrl').onclick = function () { var u = currentUrl(); if (u) window.open(u, '_blank'); };
+  $('btnQrPng').onclick = function () {
+    var url = currentUrl(); if (!url) { alert('카탈로그 주소를 먼저 입력하세요.'); return; }
+    var qr = makeQr(url), n = qr.getModuleCount(), q = 4, px = Math.floor(1200 / (n + q * 2));
+    var size = (n + q * 2) * px, cv = document.createElement('canvas'); cv.width = cv.height = size;
+    var ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, size, size); ctx.fillStyle = '#000';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect((c + q) * px, (r + q) * px, px, px);
+    cv.toBlob(function (b) { download('holiday-sale-qr.png', b); });
+  };
+
+  /* ---------------- 전단지 ---------------- */
+  function flyerHtml() {
+    var s = cat.settings, url = currentUrl();
+    var feat = C.activeProducts(cat).slice(0, s.flyerFeatured || 0);
+    var style = 'style="--fl-theme:' + esc(s.themeColor) + ';--fl-accent:' + esc(s.accentColor) + '"';
+    var head = '<div class="fh"><div class="st">' + esc(s.storeName) + '</div>' +
+      '<div class="tt" style="font-size:' + Math.min(72, Math.floor(730 / (Math.max(1, (s.eventTitle || '').length) * 0.72))) + 'px">' + esc(s.eventTitle) + '</div>' +
+      (s.subtitle ? '<div class="sb">' + esc(s.subtitle) + '</div>' : '') +
+      (s.endDate ? '<div class="rb">SALE ENDS ' + esc(C.formatDate(s.endDate).toUpperCase()) + '</div>' : '') + '</div>';
+    var contact = [s.address ? s.address.replace(/\n/g, ', ') : '', s.phone, s.hours].filter(Boolean).map(esc).join(' · ');
+    var qrMissing = '<div style="width:VALpx;height:VALpx;display:flex;align-items:center;justify-content:center;color:#b00;font-weight:700;text-align:center;font-size:14px">카탈로그 주소를<br>입력하세요</div>';
+
+    if (!feat.length) {
+      return '<div class="flyer big-qr" ' + style + '>' + head +
+        '<div class="fp"><div class="bq">' + (url ? qrSvg(url, 400) : qrMissing.replace(/VAL/g, 400)) + '</div>' +
+        '<div class="bhl">' + esc(s.flyerHeadline) + '</div>' +
+        '<div style="font-size:18px;margin-top:8px;color:#333">Open your phone camera and point it at the code</div></div>' +
+        '<div class="fq" style="justify-content:center;text-align:center"><div class="qt"><div class="si" style="margin-top:0">' + contact + '</div>' +
+        (s.disclaimer ? '<div class="ds">' + esc(s.disclaimer.replace(/\n/g, ' ')) + '</div>' : '') + '</div></div></div>';
+    }
+
+    var n = feat.length, cols = n <= 2 ? n : (n === 4 ? 2 : 3), rows = Math.ceil(n / cols);
+    var areaW = 816 - 60, areaH = 1056 - 255 - 285 - 36;
+    var cw = Math.floor((areaW - (cols - 1) * 14) / cols), ch = Math.floor((areaH - (rows - 1) * 14) / rows);
+    if (cols <= 2) cw = Math.min(cw, rows === 1 ? 340 : 330);
+    var cards = feat.map(function (p) {
+      var pct = C.percentOff(p.regularPrice, p.salePrice);
+      var sale = C.money(p.salePrice, s.currency), reg = C.money(p.regularPrice, s.currency);
+      return '<div class="fc" style="width:' + cw + 'px;height:' + ch + 'px"><div class="im">' +
+        (p.image ? '<img src="' + esc(p.image) + '" alt="">' : '') +
+        (pct ? '<div class="off">' + pct + '%<small>OFF</small></div>' : '') +
+        (p.promo ? '<div class="pr">' + esc(p.promo) + '</div>' : '') +
+        '</div><div class="tx"><div class="nm">' + esc(p.name) + '</div><div class="pz">' +
+        (sale ? '<span class="sp">' + sale + '</span>' + (reg && C.toNumber(p.regularPrice) > C.toNumber(p.salePrice) ? '<span class="rp">' + reg + '</span>' : '') : '<span class="sp">' + reg + '</span>') +
+        '</div></div></div>';
+    }).join('');
+    var more = C.activeProducts(cat).length - n;
+    return '<div class="flyer" ' + style + '>' + head +
+      '<div class="fp">' + cards + '</div>' +
+      '<div class="fq"><div class="qr">' + (url ? qrSvg(url, 196) : qrMissing.replace(/VAL/g, 196)) + '</div>' +
+      '<div class="qt"><div class="hl">' + esc(s.flyerHeadline) + '</div>' +
+      '<div class="how">Open your phone camera, scan the code, and flip through our digital sale catalog' +
+      (more > 0 ? ' — <b>' + more + ' more deal' + (more > 1 ? 's' : '') + '</b> inside!' : '!') + '</div>' +
+      (url ? '<div class="url">' + esc(url) + '</div>' : '') +
+      (contact ? '<div class="si">' + contact + '</div>' : '') +
+      (s.disclaimer ? '<div class="ds">' + esc(s.disclaimer.replace(/\n/g, ' ')) + '</div>' : '') +
+      '</div></div></div>';
+  }
+
+  function renderFlyerPreview() {
+    var stage = $('flyerStage'), box = $('flyerScale');
+    box.innerHTML = flyerHtml();
+    var avail = stage.clientWidth - 28;
+    var sc = Math.min(1, avail / 816);
+    box.style.transform = 'scale(' + sc + ')';
+    box.style.height = (1056 * sc) + 'px';
+    box.style.width = (816 * sc) + 'px';
+  }
+  window.addEventListener('resize', function () { if ($('tab-qr').classList.contains('on')) renderFlyerPreview(); });
+
+  $('btnPrint').onclick = function () {
+    if (!currentUrl() && !confirm('카탈로그 주소(QR)가 비어 있습니다. 그래도 인쇄할까요?')) return;
+    $('printArea').innerHTML = flyerHtml();
+    var imgs = $('printArea').querySelectorAll('img');
+    var pending = Array.prototype.filter.call(imgs, function (im) { return !im.complete; });
+    var go = function () { setTimeout(function () { window.print(); }, 150); };
+    if (!pending.length) return go();
+    var left = pending.length;
+    pending.forEach(function (im) { im.onload = im.onerror = function () { if (--left === 0) go(); }; });
+  };
+
+  /* ---------------- GitHub 게시 ---------------- */
+  var GH_KEY = 'holiday-catalog-gh:' + C.SCOPE;
+  function ghLoad() {
+    var g = {};
+    try { g = JSON.parse(localStorage.getItem(GH_KEY) || '{}'); } catch (e) {}
+    // github.io 에서 열었으면 계정/저장소/폴더 자동 추정
+    if (!g.owner && /\.github\.io$/.test(location.hostname)) {
+      g.owner = location.hostname.split('.')[0];
+      var parts = location.pathname.replace(/[^\/]*$/, '').split('/').filter(Boolean);
+      if (parts.length >= 1) { g.repo = parts[0]; g.folder = parts.slice(1).join('/'); }
+      else { g.repo = location.hostname; g.folder = ''; } // <계정>.github.io 저장소
+    }
+    $('ghOwner').value = g.owner || ''; $('ghRepo').value = g.repo || '';
+    $('ghBranch').value = g.branch || 'main'; $('ghFolder').value = g.folder || '';
+    $('ghToken').value = g.token || '';
+  }
+  function ghRead() {
+    return {
+      owner: $('ghOwner').value.trim(), repo: $('ghRepo').value.trim(),
+      branch: $('ghBranch').value.trim() || 'main',
+      folder: $('ghFolder').value.trim().replace(/^\/+|\/+$/g, ''),
+      token: $('ghToken').value.trim()
+    };
+  }
+  $('btnSaveGh').onclick = function () { localStorage.setItem(GH_KEY, JSON.stringify(ghRead())); toast('게시 설정을 저장했습니다'); };
+  $('btnForgetToken').onclick = function () {
+    var g = ghRead(); g.token = ''; $('ghToken').value = '';
+    localStorage.setItem(GH_KEY, JSON.stringify(g)); toast('토큰을 지웠습니다');
+  };
+
+  function log(msg) { var l = $('pubLog'); l.classList.add('show'); l.textContent += msg + '\n'; l.scrollTop = l.scrollHeight; }
+
+  function sha256Hex(str) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    });
+  }
+
+  function publishCopy() {
+    var c = JSON.parse(JSON.stringify(cat));
+    c.updatedAt = new Date().toISOString();
+    c.publishedAt = c.updatedAt;
+    return c;
+  }
+
+  $('btnPublish').onclick = async function () {
+    var g = ghRead();
+    if (!g.owner || !g.repo || !g.token) { alert('GitHub 계정, 저장소, Access Token을 입력하세요.'); return; }
+    if (!cat.products.length && !confirm('상품이 없습니다. 그래도 게시할까요?')) return;
+    localStorage.setItem(GH_KEY, JSON.stringify(g));
+    var btn = this; btn.disabled = true; $('pubLog').textContent = '';
+    var base = 'https://api.github.com/repos/' + encodeURIComponent(g.owner) + '/' + encodeURIComponent(g.repo);
+    var pre = g.folder ? g.folder + '/' : '';
+    async function api(path, method, body) {
+      var r = await fetch(base + path, {
+        method: method || 'GET',
+        headers: Object.assign({ 'Authorization': 'Bearer ' + g.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+          body ? { 'Content-Type': 'application/json' } : {}),
+        body: body ? JSON.stringify(body) : undefined
+      });
+      if (!r.ok) {
+        var t = await r.text(), m = t;
+        try { m = JSON.parse(t).message; } catch (e) {}
+        if (r.status === 401) m += ' → 토큰이 잘못되었거나 만료되었습니다.';
+        if (r.status === 403 || r.status === 404) m += ' → 저장소 이름과 토큰 권한(Contents: Read and write)을 확인하세요.';
+        throw new Error('GitHub ' + r.status + ': ' + m);
+      }
+      return r.json();
+    }
+    try {
+      log('▶ 저장소 확인: ' + g.owner + '/' + g.repo + ' (' + g.branch + ')');
+      var ref = await api('/git/ref/heads/' + encodeURIComponent(g.branch));
+      var headSha = ref.object.sha;
+      var commit = await api('/git/commits/' + headSha);
+      var tree = await api('/git/trees/' + commit.tree.sha + '?recursive=1');
+      var existing = {};
+      tree.tree.forEach(function (t) { if (t.type === 'blob') existing[t.path] = true; });
+
+      var pub = publishCopy(), entries = [], used = {}, uploaded = 0;
+      for (var i = 0; i < pub.products.length; i++) {
+        var p = pub.products[i], img = p.image || '';
+        var m = /^data:(image\/[a-z+]+);base64,(.*)$/.exec(img);
+        if (m) {
+          var ext = m[1] === 'image/png' ? 'png' : m[1] === 'image/svg+xml' ? 'svg' : m[1] === 'image/webp' ? 'webp' : 'jpg';
+          var rel = 'images/' + (await sha256Hex(m[2])).slice(0, 20) + '.' + ext;
+          if (!existing[pre + rel] && !used[rel]) {
+            log('  사진 업로드 ' + (++uploaded) + ': ' + (p.name || p.id));
+            var blob = await api('/git/blobs', 'POST', { content: m[2], encoding: 'base64' });
+            entries.push({ path: pre + rel, mode: '100644', type: 'blob', sha: blob.sha });
+          }
+          p.image = rel; used[rel] = true;
+        } else if (img && !/^https?:/i.test(img)) {
+          used[img.replace(/^\.\//, '')] = true;
+        }
+      }
+      // 더 이상 쓰지 않는 사진 정리
+      var removed = 0;
+      Object.keys(existing).forEach(function (path) {
+        if (path.indexOf(pre + 'images/') === 0 && !used[path.slice(pre.length)]) {
+          entries.push({ path: path, mode: '100644', type: 'blob', sha: null }); removed++;
+        }
+      });
+      entries.push({ path: pre + 'catalog.json', mode: '100644', type: 'blob', content: JSON.stringify(pub, null, 2) });
+      log('  새 사진 ' + uploaded + '개, 정리할 옛 사진 ' + removed + '개');
+      var newTree = await api('/git/trees', 'POST', { base_tree: commit.tree.sha, tree: entries });
+      var newCommit = await api('/git/commits', 'POST', {
+        message: 'Update holiday sale catalog (' + C.activeProducts(pub).length + ' items)',
+        tree: newTree.sha, parents: [headSha]
+      });
+      await api('/git/refs/heads/' + encodeURIComponent(g.branch), 'PATCH', { sha: newCommit.sha });
+      log('✅ 게시 완료! (commit ' + newCommit.sha.slice(0, 7) + ')');
+      log('   1~2분 후 고객용 카탈로그에 반영됩니다.' + (currentUrl() ? '\n   ' + currentUrl() : ''));
+      toast('게시 완료!');
+    } catch (e) {
+      log('❌ 실패: ' + e.message);
+      alert('게시 실패\n' + e.message);
+    } finally { btn.disabled = false; }
+  };
+
+  /* ---------------- 내보내기 / 가져오기 ---------------- */
+  async function withEmbeddedImages(c) {
+    for (var i = 0; i < c.products.length; i++) {
+      var p = c.products[i];
+      if (p.image && !/^data:/.test(p.image)) {
+        try { p.image = await pathToDataUrl(p.image); } catch (e) { /* 경로 그대로 둠 */ }
+      }
+    }
+    return c;
+  }
+
+  $('btnExportPublish').onclick = async function () {
+    var c = await withEmbeddedImages(publishCopy());
+    var txt = JSON.stringify(c);
+    download('catalog.json', txt);
+    toast('catalog.json (' + (txt.length / 1048576).toFixed(1) + ' MB) 다운로드');
+  };
+  $('btnBackup').onclick = async function () {
+    var c = await withEmbeddedImages(JSON.parse(JSON.stringify(cat)));
+    download('holiday-catalog-backup-' + today() + '.json', JSON.stringify(c, null, 1));
+  };
+  $('fileBackup').onchange = function () {
+    var f = this.files[0]; if (!f) return; this.value = '';
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var d = C.normalize(JSON.parse(fr.result));
+        if (!confirm('백업을 불러오면 현재 작업 내용(상품 ' + cat.products.length + '개)이 바뀝니다. 계속할까요?\n(백업 상품 ' + d.products.length + '개)')) return;
+        cat = d; save(true); refreshAll(); toast('백업을 불러왔습니다');
+      } catch (e) { alert('올바른 백업 파일이 아닙니다: ' + e.message); }
+    };
+    fr.readAsText(f);
+  };
+  $('btnLoadSite').onclick = function () {
+    if (!confirm('웹사이트에 게시된 catalog.json을 불러와 현재 작업 내용을 바꿉니다. 계속할까요?')) return;
+    fetch('catalog.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
+    }).then(function (d) { cat = C.normalize(d); save(true); refreshAll(); toast('게시된 카탈로그를 불러왔습니다'); })
+      .catch(function (e) { alert('불러오기 실패: ' + e.message); });
+  };
+
+  /* CSV */
+  function csvCell(v) { v = String(v === undefined || v === null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  $('btnCsv').onclick = function () {
+    var head = ['no', 'name', 'description', 'regularPrice', 'salePrice', 'percentOff', 'unit', 'promo', 'active'];
+    var rows = [head.join(',')].concat(cat.products.map(function (p, i) {
+      return [i + 1, p.name, p.description, p.regularPrice, p.salePrice, C.percentOff(p.regularPrice, p.salePrice) || '', p.unit, p.promo, p.active !== false ? 'Y' : 'N'].map(csvCell).join(',');
+    }));
+    download('holiday-catalog-products-' + today() + '.csv', '\ufeff' + rows.join('\r\n'), 'text/csv;charset=utf-8');
+  };
+  function parseCsv(text) {
+    var rows = [], row = [], cell = '', q = false;
+    text = text.replace(/^\ufeff/, '');
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (q) {
+        if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && text[i + 1] === '\n') i++;
+        row.push(cell); rows.push(row); row = []; cell = '';
+      } else cell += ch;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (c) { return c.trim() !== ''; }); });
+  }
+  var CSV_MAP = {
+    name: ['name', '상품명', 'product', 'productname', 'item'],
+    description: ['description', '설명', '상품설명', 'desc'],
+    regularPrice: ['regularprice', 'regular', '정가', 'regular price', 'price'],
+    salePrice: ['saleprice', 'sale', '할인가', 'discountprice', 'discount price', 'discount'],
+    unit: ['unit', '단위'],
+    promo: ['promo', '특별할인', '할인문구', 'special', 'deal']
+  };
+  $('fileCsv').onchange = function () {
+    var f = this.files[0]; if (!f) return; this.value = '';
+    var fr = new FileReader();
+    fr.onload = function () {
+      var rows = parseCsv(fr.result);
+      if (rows.length < 2) { alert('CSV에 데이터가 없습니다.'); return; }
+      var head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+      var idx = {};
+      Object.keys(CSV_MAP).forEach(function (k) {
+        idx[k] = head.findIndex(function (h) { return CSV_MAP[k].indexOf(h) >= 0 || CSV_MAP[k].indexOf(h.replace(/\s+/g, '')) >= 0; });
+      });
+      if (idx.name < 0) { alert('CSV 첫 줄에 "name" (또는 "상품명") 열이 필요합니다.'); return; }
+      var added = 0;
+      rows.slice(1).forEach(function (r) {
+        var p = C.newProduct();
+        Object.keys(idx).forEach(function (k) { if (idx[k] >= 0 && r[idx[k]] !== undefined) p[k] = r[idx[k]].trim(); });
+        ['regularPrice', 'salePrice'].forEach(function (k) { var n = C.toNumber(p[k]); p[k] = isNaN(n) ? '' : String(n); });
+        if (p.name) { cat.products.push(p); added++; }
+      });
+      save(); renderList(); toast(added + '개 상품을 추가했습니다');
+    };
+    fr.readAsText(f, 'utf-8');
+  };
+
+  $('btnReset').onclick = function () {
+    if (!confirm('모든 상품과 설정을 지웁니다. 먼저 백업을 받으셨나요?')) return;
+    if (!confirm('정말 초기화할까요? 되돌릴 수 없습니다.')) return;
+    cat = C.emptyCatalog(); save(true); refreshAll();
+  };
+
+  /* ---------------- 시작 ---------------- */
+  function refreshAll() { bindSettings(); renderList(); if ($('tab-qr').classList.contains('on')) renderQrTab(); }
+
+  ghLoad();
+  C.loadLocal().then(function (d) {
+    if (d) return d;
+    // 처음 사용: 게시된 catalog.json(샘플)을 시작 데이터로
+    return fetch('catalog.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j ? C.normalize(j) : C.emptyCatalog(); })
+      .catch(function () { return C.emptyCatalog(); });
+  }).then(function (d) {
+    cat = d;
+    if (!cat.settings.endDate) {
+      var e = new Date(); e.setDate(e.getDate() + 14);
+      cat.settings.endDate = e.toISOString().slice(0, 10);
+    }
+    refreshAll();
+    save(true); // 미리보기에서 바로 보이도록 첫 저장
+  }).catch(function (e) {
+    alert('데이터를 불러오지 못했습니다: ' + e.message);
+  });
+})();
+</script>
+</body>
+</html>

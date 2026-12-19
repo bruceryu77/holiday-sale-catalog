@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "settings": {
+    "storeName": "YOUR STORE NAME",
+    "eventTitle": "HOLIDAY SALE EVENT",
+    "subtitle": "Big savings on holiday favorites",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "endTime": "21:00",
+    "currency": "$",
+    "phone": "(555) 123-4567",
+    "address": "123 Main Street\nYour City, ST 00000",
+    "hours": "Mon-Sat 9AM-9PM, Sun 10AM-6PM",
+    "website": "",
+    "catalogUrl": "",
+    "themeColor": "#b3121f",
+    "accentColor": "#14532d",
+    "coverNote": "Swipe or tap the page corner to turn pages",
+    "disclaimer": "SAMPLE DATA - replace with your products in the admin page.\nWhile supplies last.",
+    "flyerHeadline": "SCAN TO SEE ALL SALE ITEMS",
+    "flyerFeatured": 4,
+    "hideWhenEnded": true
+  },
+  "products": [
+    {
+      "id": "sample1",
+      "name": "Holiday Gift Box Set",
+      "description": "Assorted gift box, ready to give.\nPerfect for family and friends.",
+      "regularPrice": "29.99",
+      "salePrice": "19.99",
+      "unit": "ea",
+      "promo": "",
+      "image": "images/sample-gift.svg",
+      "active": true
+    },
+    {
+      "id": "sample2",
+      "name": "\"Joy\" Ceramic Coffee Mug 12oz",
+      "description": "Dishwasher and microwave safe.",
+      "regularPrice": "8.99",
+      "salePrice": "",
+      "unit": "ea",
+      "promo": "BUY ONE GET ONE FREE",
+      "image": "images/sample-mug.svg",
+      "active": true
+    },
+    {
+      "id": "sample3",
+      "name": "Vanilla Scented Candle",
+      "description": "Long-lasting 40 hour burn time.",
+      "regularPrice": "12.99",
+      "salePrice": "6.49",
+      "unit": "ea",
+      "promo": "50% OFF",
+      "image": "images/sample-candle.svg",
+      "active": true
+    },
+    {
+      "id": "sample4",
+      "name": "Fresh Baked Chocolate Chip Cookies",
+      "description": "Baked fresh daily, 12 count pack.",
+      "regularPrice": "5.99",
+      "salePrice": "3.99",
+      "unit": "pack",
+      "promo": "2 FOR $7",
+      "image": "images/sample-cookies.svg",
+      "active": true
+    }
+  ],
+  "updatedAt": "2026-12-19T00:00:00.000Z"
+}
