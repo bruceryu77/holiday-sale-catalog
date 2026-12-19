@@ -282,7 +282,7 @@
 
     <div class="card">
       <h2>② 수동 게시 파일</h2>
-      <p class="sub">토큰 없이 게시하려면, 사진이 포함된 <code>catalog.json</code>을 내려받아 GitHub 웹사이트에서 <code>catalog/</code> 폴더에 업로드(덮어쓰기)하세요.</p>
+      <p class="sub">토큰 없이 게시하려면, 사진이 포함된 <code>catalog.json</code>을 내려받아 GitHub 저장소의 <b>맨 위 폴더</b>(<code>index.html</code>이 있는 곳)에 업로드(덮어쓰기)하세요.</p>
       <button class="btn" id="btnExportPublish">⬇️ 게시용 catalog.json 다운로드</button>
     </div>
 
@@ -687,6 +687,7 @@
 
   $('btnPrint').onclick = function () {
     if (!currentUrl() && !confirm('카탈로그 주소(QR)가 비어 있습니다. 그래도 인쇄할까요?')) return;
+    if (!confirmNoSamples()) return;
     $('printArea').innerHTML = flyerHtml();
     var imgs = $('printArea').querySelectorAll('img');
     var pending = Array.prototype.filter.call(imgs, function (im) { return !im.complete; });
@@ -695,6 +696,10 @@
     var left = pending.length;
     pending.forEach(function (im) { im.onload = im.onerror = function () { if (--left === 0) go(); }; });
   };
+
+  // Ctrl+P 로 인쇄해도 빈 종이가 아니라 전단지가 나오도록
+  window.addEventListener('beforeprint', function () { if (cat && !$('printArea').innerHTML) $('printArea').innerHTML = flyerHtml(); });
+  window.addEventListener('afterprint', function () { $('printArea').innerHTML = ''; });
 
   /* ---------------- GitHub 게시 ---------------- */
   var GH_KEY = 'holiday-catalog-gh:' + C.SCOPE;
@@ -741,10 +746,27 @@
     return c;
   }
 
+  /* 샘플 내용이 남아 있으면 고객에게 보이기 전에 알려줌 */
+  function sampleLeftovers() {
+    var s = cat.settings, left = [];
+    if (/^(YOUR STORE NAME|MY RETAIL STORE)$/i.test((s.storeName || '').trim()) || !(s.storeName || '').trim()) left.push('매장 이름');
+    if (/123 Main Street|Your City/i.test(s.address || '')) left.push('주소');
+    if (/555\D*123\D*4567/.test(s.phone || '')) left.push('전화번호');
+    if (/SAMPLE DATA/i.test(s.disclaimer || '')) left.push('안내 문구 (Disclaimer)');
+    var n = C.activeProducts(cat).filter(function (p) { return /^sample\d+$/.test(p.id); }).length;
+    if (n) left.push('샘플 상품 ' + n + '개');
+    return left;
+  }
+  function confirmNoSamples() {
+    var left = sampleLeftovers();
+    return !left.length || confirm('아직 샘플 내용이 남아 있습니다:\n\n· ' + left.join('\n· ') + '\n\n그래도 계속할까요?');
+  }
+
   $('btnPublish').onclick = async function () {
     var g = ghRead();
     if (!g.owner || !g.repo || !g.token) { alert('GitHub 계정, 저장소, Access Token을 입력하세요.'); return; }
     if (!cat.products.length && !confirm('상품이 없습니다. 그래도 게시할까요?')) return;
+    if (!confirmNoSamples()) return;
     localStorage.setItem(GH_KEY, JSON.stringify(g));
     var btn = this; btn.disabled = true; $('pubLog').textContent = '';
     var base = 'https://api.github.com/repos/' + encodeURIComponent(g.owner) + '/' + encodeURIComponent(g.repo);
@@ -936,7 +958,7 @@
     cat = d;
     if (!cat.settings.endDate) {
       var e = new Date(); e.setDate(e.getDate() + 14);
-      cat.settings.endDate = e.toISOString().slice(0, 10);
+      cat.settings.endDate = e.getFullYear() + '-' + String(e.getMonth() + 1).padStart(2, '0') + '-' + String(e.getDate()).padStart(2, '0');
     }
     refreshAll();
     save(true); // 미리보기에서 바로 보이도록 첫 저장
