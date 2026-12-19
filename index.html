@@ -67,59 +67,70 @@
   }
   .cover .frame::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(233,185,73,.45); }
   .cover .snow { position: absolute; inset: 0; pointer-events: none; opacity: .5; }
-  .cover .store-name { font-size: 1.05em; letter-spacing: .22em; font-weight: 700; text-transform: uppercase; color: var(--gold); margin-bottom: 1.1em; position: relative; }
-  .cover h1 { font-family: Georgia, "Times New Roman", serif; font-size: 2.9em; line-height: .98; letter-spacing: .02em; font-weight: 800; text-shadow: 0 3px 0 rgba(0,0,0,.25); position: relative; }
-  .cover h1 span { display: block; }
-  .cover h1 .sale { font-size: 1.45em; color: #fff; }
-  .cover .subtitle { margin-top: .9em; font-size: 1.05em; opacity: .95; position: relative; }
-  .cover .ribbon {
-    margin-top: 1.4em; background: var(--gold); color: #3a0a0f; font-weight: 800;
-    padding: .55em 1.2em; border-radius: 999px; font-size: .95em; letter-spacing: .06em; position: relative;
+  .cover .store-name { font-size: 1.15em; letter-spacing: .2em; font-weight: 800; text-transform: uppercase; color: #fff; margin-bottom: .5em; position: relative; }
+  .cover h1 { position: relative; font-size: 1em; font-weight: 900; line-height: 1; text-transform: uppercase; }
+  .cover h1 span { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 3em; letter-spacing: .03em; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+  .cover h1 .sale {
+    font-family: "Arial Black", "Helvetica Neue", Roboto, Arial, sans-serif; font-size: 6.3em; line-height: .95; letter-spacing: -.02em;
+    color: #ffd84a; text-shadow: 0 .035em 0 #a86a00, 0 .07em .12em rgba(0,0,0,.45);
   }
-  .cover .countdown { margin-top: 1em; display: flex; gap: .45em; justify-content: center; position: relative; }
-  .cover .countdown div { background: rgba(0,0,0,.25); border-radius: 6px; padding: .35em .5em; min-width: 2.9em; }
-  .cover .countdown b { display: block; font-size: 1.35em; font-variant-numeric: tabular-nums; }
-  .cover .countdown small { font-size: .6em; letter-spacing: .1em; opacity: .85; }
-  .cover .count { margin-top: 1.2em; font-size: .85em; opacity: .9; position: relative; }
-  .cover .hint { position: absolute; bottom: 7%; left: 0; right: 0; font-size: .78em; opacity: .85; }
+  .cover .subtitle { margin-top: .5em; font-size: 1em; position: relative; }
+  .cover .deal {
+    position: relative; margin-top: .55em; background: #fff; color: var(--theme); font-weight: 900; font-size: 1.5em; line-height: 1.1;
+    padding: .32em .7em; border-radius: .3em; transform: rotate(-2deg); box-shadow: 0 4px 12px rgba(0,0,0,.35);
+    animation: dealPulse 1.6s ease-in-out infinite;
+  }
+  .cover .deal small { display: block; font-size: .56em; letter-spacing: .06em; color: #3a0a0f; }
+  @keyframes dealPulse { 0%, 100% { transform: rotate(-2deg) scale(1); } 50% { transform: rotate(-2deg) scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .cover .deal { animation: none; } }
+  .cover .thumbs { position: relative; margin-top: .8em; display: flex; justify-content: center; gap: .45em; }
+  .cover .thumbs div { width: 4.5em; height: 4.5em; background: #fff; border: 2px solid #ffd84a; border-radius: .5em; overflow: hidden; }
+  .cover .thumbs img { width: 100%; height: 100%; object-fit: contain; padding: 4%; display: block; pointer-events: none; }
+  .cover .ribbon {
+    margin-top: .7em; background: #ffd84a; color: #3a0a0f; font-weight: 900;
+    padding: .45em 1em; border-radius: 999px; font-size: 1.08em; letter-spacing: .03em; position: relative; white-space: nowrap;
+  }
+  .cover .hint { position: relative; margin-top: .75em; font-size: .86em; font-weight: 600; }
 
   /* ---------- product page ---------- */
-  .prod .page-inner { padding: 6% 7% 5% 9%; }
+  .prod .page-inner { padding: 5% 6% 4% 8%; }
   .prod .head { display: flex; justify-content: space-between; align-items: center; font-size: .62em; letter-spacing: .14em; color: #8a7d6b; text-transform: uppercase; font-weight: 700; }
   .prod .head .dot { color: var(--theme); }
   .prod .photo {
-    position: relative; flex: 0 0 auto; height: 50%; margin-top: 4%;
+    position: relative; flex: 1 1 0; min-height: 0; margin-top: 2.5%;
     background: #fff; border-radius: 8px; border: 1px solid #eee3d3;
     display: flex; align-items: center; justify-content: center; overflow: hidden;
   }
-  .prod .photo img { max-width: 92%; max-height: 92%; object-fit: contain; pointer-events: none; }
+  .prod .photo img { position: absolute; left: 4%; top: 4%; width: 92%; height: 92%; object-fit: contain; pointer-events: none; }
   .prod .photo .noimg { color: #c9bca8; font-size: .8em; letter-spacing: .1em; }
   .prod .off {
-    position: absolute; top: 4%; right: 4%; width: 4.1em; height: 4.1em; border-radius: 50%;
+    position: absolute; top: 3%; right: 3%; width: 5.4em; height: 5.4em; border-radius: 50%;
     background: var(--theme); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-weight: 800; line-height: 1; box-shadow: 0 3px 8px rgba(0,0,0,.25); transform: rotate(-10deg);
+    font-weight: 900; line-height: 1; border: .2em solid #ffd84a; box-shadow: 0 3px 10px rgba(0,0,0,.3); transform: rotate(-10deg);
   }
-  .prod .off b { font-size: 1.35em; }
-  .prod .off small { font-size: .62em; letter-spacing: .05em; }
-  .prod .promo {
-    position: absolute; left: 0; bottom: 6%; max-width: 88%;
-    background: var(--accent); color: #fff; font-weight: 800; letter-spacing: .04em;
-    padding: .45em .9em .45em .8em; font-size: .78em; text-transform: uppercase;
-    border-radius: 0 999px 999px 0; box-shadow: 0 3px 8px rgba(0,0,0,.2);
-  }
-  .prod .info { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; padding-top: 5%; }
+  .prod .off b { font-size: 1.85em; letter-spacing: -.03em; }
+  .prod .off small { font-size: .9em; letter-spacing: .06em; }
+  .prod .info { flex: 0 0 auto; display: flex; flex-direction: column; padding-top: 2.5%; }
   .prod .name { font-size: 1.35em; font-weight: 800; line-height: 1.15; color: #1d1a16;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .prod .desc { margin-top: .5em; font-size: .78em; line-height: 1.4; color: #5d5446;
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .prod .prices { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: .5em; }
-  .prod .reg { font-size: .8em; color: #8a7d6b; }
-  .prod .reg s { color: #6b6054; }
-  .prod .sale { color: var(--theme); font-weight: 900; font-size: 2.5em; line-height: .95; letter-spacing: -.02em; }
-  .prod .sale .unit { font-size: .32em; font-weight: 700; color: #8a7d6b; letter-spacing: 0; margin-left: .15em; }
-  .prod .sale-label { font-size: .58em; font-weight: 800; letter-spacing: .16em; color: var(--theme); }
-  .prod .save { font-size: .7em; font-weight: 800; color: var(--accent); background: #e7f2ea; border-radius: 4px; padding: .3em .55em; white-space: nowrap; }
-  .prod .foot { margin-top: 4%; padding-top: 3%; border-top: 1px dashed #e2d6c4; font-size: .58em; color: #9a8d7a; display: flex; justify-content: space-between; letter-spacing: .05em; }
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .prod .deal-box { margin-top: .6em; border-radius: .6em; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,.22); }
+  .prod .promo { background: #ffd84a; color: #3a0a0f; font-weight: 900; text-align: center; text-transform: uppercase; line-height: 1.1; padding: .38em .4em; }
+  .prod .prices { background: var(--theme); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: .4em; padding: .35em .8em .4em; }
+  .prod .tag b { display: block; font-size: 1.9em; font-weight: 900; line-height: 1; letter-spacing: .02em; color: #ffd84a; }
+  .prod .tag.plain b { font-size: 1.15em; color: #fff; }
+  .prod .tag span { display: block; margin-top: .3em; font-size: 1.05em; font-weight: 700; white-space: nowrap; }
+  .prod .tag s { text-decoration-thickness: .12em; }
+  .prod .price { display: flex; align-items: flex-start; font-weight: 900; line-height: .95; letter-spacing: -.04em; white-space: nowrap; font-size: 5.2em; text-shadow: 0 .03em .06em rgba(0,0,0,.35); }
+  .prod .price.d3 { font-size: 4.2em; }
+  .prod .price.d4 { font-size: 3.1em; }
+  .prod .price .c { font-size: .46em; line-height: 1.15; letter-spacing: 0; }
+  .prod .price .e { display: flex; flex-direction: column; margin-left: .06em; }
+  .prod .price .unit { margin-left: .3em; font-size: .2em; font-weight: 700; letter-spacing: 0; line-height: 1.2; text-shadow: none; }
+  .prod .save { background: #3a0a0f; color: #fff; font-weight: 800; text-align: center; font-size: 1.08em; padding: .35em .5em; letter-spacing: .03em; }
+  .prod .save b { color: #ffd84a; }
+  .prod .foot { margin-top: 2.5%; font-size: .62em; color: #9a8d7a; display: flex; justify-content: space-between; letter-spacing: .05em; }
 
   /* ---------- back cover ---------- */
   .back .page-inner {
@@ -255,39 +266,56 @@
     // "HOLIDAY SALE EVENT" → 가운데 SALE 강조
     var idx = words.map(function (w) { return w.toUpperCase(); }).indexOf('SALE');
     if (idx >= 0) {
-      titleHtml = (idx > 0 ? '<span>' + esc(words.slice(0, idx).join(' ')) + '</span>' : '') +
+      // 긴 제목은 한 줄에 들어가도록 글자 크기를 줄임
+      var part = function (w) { var x = w.join(' '); return '<span style="font-size:' + Math.min(3, 24 / x.length).toFixed(2) + 'em">' + esc(x) + '</span>'; };
+      titleHtml = (idx > 0 ? part(words.slice(0, idx)) : '') +
         '<span class="sale">' + esc(words[idx]) + '</span>' +
-        (idx < words.length - 1 ? '<span>' + esc(words.slice(idx + 1).join(' ')) + '</span>' : '');
+        (idx < words.length - 1 ? part(words.slice(idx + 1)) : '');
     } else {
       titleHtml = '<span>' + esc(title) + '</span>';
     }
-    var ends = s.endDate ? '<div class="ribbon">SALE ENDS ' + esc(C.formatDate(s.endDate).toUpperCase()) + '</div>' +
-      '<div class="countdown js-countdown"></div>' : '';
+    var maxPct = products.reduce(function (m, p) { return Math.max(m, C.percentOff(p.regularPrice, p.salePrice)); }, 0);
+    var bogo = products.some(function (p) { return /buy\s*(one|1|2|two)\b.*\bget\b|bogo/i.test(p.promo || ''); });
+    var deal = maxPct > 0 ? 'UP TO ' + maxPct + '% OFF' + (bogo ? '<small>+ BUY ONE GET ONE DEALS</small>' : '') : (bogo ? 'BUY ONE GET ONE DEALS' : '');
+    var pics = products.filter(function (p) { return p.image; }).slice(0, 4);
     return '<div class="page cover" data-density="hard"><div class="page-inner">' + snowSvg +
       '<div class="frame"></div>' +
-      '<div class="store-name">' + esc(s.storeName) + '</div>' +
+      '<div class="store-name"' + (s.storeName.length > 18 ? ' style="letter-spacing:.06em;font-size:' + Math.max(.7, Math.min(1.15, 25 / s.storeName.length)).toFixed(2) + 'em"' : '') + '>' + esc(s.storeName) + '</div>' +
       '<h1>' + titleHtml + '</h1>' +
       (s.subtitle ? '<div class="subtitle">' + esc(s.subtitle) + '</div>' : '') +
-      ends +
-      '<div class="count">' + products.length + ' items on sale inside</div>' +
+      (deal ? '<div class="deal">' + deal + '</div>' : '') +
+      (pics.length ? '<div class="thumbs">' + pics.map(function (p) { return '<div><img src="' + esc(p.image) + '" alt="" draggable="false"></div>'; }).join('') + '</div>' : '') +
+      (s.endDate ? '<div class="ribbon">SALE ENDS ' + esc(C.formatDate(s.endDate).toUpperCase()) + '</div>' : '') +
       '<div class="hint">' + esc(s.coverNote) + ' &rarr;</div>' +
       '</div></div>';
+  }
+
+  /* 큰 가격 표시: $ 와 센트는 작게 */
+  function bigPrice(v, s, unit) {
+    var m = C.money(v, '').split('.');
+    var cls = m[0].length >= 4 ? ' d4' : m[0].length === 3 ? ' d3' : '';
+    return '<div class="price' + cls + '"><span class="c">' + esc(s.currency) + '</span><span>' + m[0] + '</span>' +
+      '<span class="e"><span class="c">.' + m[1] + '</span>' + (unit ? '<span class="unit">/' + esc(unit) + '</span>' : '') + '</span></div>';
   }
 
   function priceBlock(p, s) {
     var cur = s.currency;
     var reg = C.toNumber(p.regularPrice), sale = C.toNumber(p.salePrice);
-    var unit = p.unit ? '<span class="unit">/' + esc(p.unit) + '</span>' : '';
-    var left = '', right = '';
-    if (!isNaN(sale)) {
-      left = (!isNaN(reg) && reg > sale ? '<div class="reg">Reg. <s>' + C.money(reg, cur) + '</s></div>' : '') +
-        '<div class="sale-label">SALE PRICE</div>' +
-        '<div class="sale">' + C.money(sale, cur) + unit + '</div>';
-      if (!isNaN(reg) && reg > sale) right = '<div class="save">SAVE ' + C.money(reg - sale, cur) + '</div>';
-    } else if (!isNaN(reg)) {
-      left = '<div class="sale-label">PRICE</div><div class="sale">' + C.money(reg, cur) + unit + '</div>';
+    var onSale = !isNaN(sale) && !isNaN(reg) && reg > sale;
+    var price = !isNaN(sale) ? sale : reg;
+    var html = '';
+    if (p.promo) {
+      var size = Math.max(.95, Math.min(1.6, 27 / p.promo.length));
+      html += '<div class="promo" style="font-size:' + size.toFixed(2) + 'em">' + esc(p.promo) + '</div>';
     }
-    return '<div class="prices"><div>' + left + '</div>' + right + '</div>';
+    if (!isNaN(price)) {
+      html += '<div class="prices">' +
+        (!isNaN(sale) ? '<div class="tag"><b>SALE</b>' + (onSale ? '<span>Reg. <s>' + C.money(reg, cur) + '</s></span>' : '') + '</div>'
+          : '<div class="tag plain"><b>PRICE</b></div>') +
+        bigPrice(price, s, p.unit) + '</div>';
+    }
+    if (onSale) html += '<div class="save">YOU SAVE <b>' + C.money(reg - sale, cur) + '</b></div>';
+    return html ? '<div class="deal-box">' + html + '</div>' : '';
   }
 
   function productHtml(p, i, s) {
@@ -297,7 +325,6 @@
       '<div class="head"><span>Item ' + (i + 1) + ' of ' + products.length + '</span><span class="dot">&#10052; ' + esc(s.storeName) + '</span></div>' +
       '<div class="photo">' + img +
         (pct > 0 ? '<div class="off"><b>' + pct + '%</b><small>OFF</small></div>' : '') +
-        (p.promo ? '<div class="promo">' + esc(p.promo) + '</div>' : '') +
       '</div>' +
       '<div class="info">' +
         '<div class="name">' + esc(p.name || 'Untitled item') + '</div>' +
