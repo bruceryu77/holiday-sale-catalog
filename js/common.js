@@ -30,7 +30,7 @@
       catalogUrl: '',         // QR 코드에 들어갈 고객용 카탈로그 주소
       themeColor: '#b3121f',  // 메인 색 (빨강)
       accentColor: '#14532d', // 보조 색 (초록)
-      coverNote: 'Swipe or tap the page corner to turn pages',
+      coverNote: 'Tap the right side or swipe to turn pages',
       disclaimer: 'While supplies last. Prices valid through the sale end date.',
       flyerHeadline: 'SCAN TO SEE ALL SALE ITEMS',
       flyerFeatured: 6,       // 전단지에 보여줄 상품 수 (0~6)

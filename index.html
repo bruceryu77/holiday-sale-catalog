@@ -217,7 +217,7 @@
 
   <div class="overlay" id="msgOverlay"><div id="msgBody"></div></div>
 
-<script src="vendor/page-flip.browser.js"></script>
+<script src="vendor/page-flip.browser.js?v=3"></script>
 <script src="js/common.js"></script>
 <script>
 (function () {
@@ -454,6 +454,25 @@
   document.addEventListener('click', function (e) {
     if (e.target.closest('.js-restart') && pageFlip) { pageFlip.turnToPage(0); updateInfo(); }
   });
+  /* 화면 터치: 오른쪽 절반 아무 곳 → 다음 장, 왼쪽 절반 → 이전 장 (표지는 어디든 다음 장) */
+  (function () {
+    var stage = document.getElementById('stage'), tap = null;
+    stage.addEventListener('pointerdown', function (e) {
+      if (!e.isPrimary) { tap = null; return; } // 두 손가락은 터치로 보지 않음
+      tap = e.button === 0 && !e.target.closest('a, button') ? { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now() } : null;
+    });
+    window.addEventListener('pointercancel', function () { tap = null; });
+    window.addEventListener('pointerup', function (e) {
+      var s = tap; tap = null;
+      if (!s || s.id !== e.pointerId || !pageFlip) return;
+      if (Math.abs(e.clientX - s.x) > 10 || Math.abs(e.clientY - s.y) > 10 || Date.now() - s.t > 800) return; // 밀기·길게 누르기 제외
+      var r = stage.getBoundingClientRect();
+      var next = pageFlip.getCurrentPageIndex() === 0 || s.x >= r.left + r.width / 2;
+      var corner = s.y < r.top + r.height / 2 ? 'top' : 'bottom';
+      // 넘기기 라이브러리의 touchend 처리가 끝난 뒤 실행
+      setTimeout(function () { if (pageFlip) { if (next) pageFlip.flipNext(corner); else pageFlip.flipPrev(corner); } }, 0);
+    });
+  })();
   document.addEventListener('keydown', function (e) {
     if (!pageFlip) return;
     if (e.key === 'ArrowRight') pageFlip.flipNext('bottom');
